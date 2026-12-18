@@ -153,8 +153,8 @@ html.light {
   /* --- Floating Glass Navigation Bar --- */
   .glass-nav {
     background-color: var(--glass-bg-nav);
-    backdrop-filter: blur(var(--glass-blur-md)) saturate(140%);
     -webkit-backdrop-filter: blur(var(--glass-blur-md)) saturate(140%);
+    backdrop-filter: blur(var(--glass-blur-md)) saturate(140%);
     border: 1px solid var(--glass-border);
     box-shadow: var(--glass-shadow-nav), var(--glass-highlight);
     color: var(--text-primary);
@@ -164,8 +164,8 @@ html.light {
   /* --- Primary Content Glass Card --- */
   .glass-card {
     background-color: var(--glass-bg);
-    backdrop-filter: blur(var(--glass-blur-md)) saturate(130%);
     -webkit-backdrop-filter: blur(var(--glass-blur-md)) saturate(130%);
+    backdrop-filter: blur(var(--glass-blur-md)) saturate(130%);
     border: 1px solid var(--glass-border);
     box-shadow: var(--glass-shadow), var(--glass-highlight);
     color: var(--text-primary);
@@ -178,8 +178,8 @@ html.light {
   /* --- Subtle / Secondary Glass Surface (info chips, footer, quiet panels) --- */
   .glass-subtle {
     background-color: var(--glass-bg-subtle);
-    backdrop-filter: blur(var(--glass-blur-sm)) saturate(125%);
     -webkit-backdrop-filter: blur(var(--glass-blur-sm)) saturate(125%);
+    backdrop-filter: blur(var(--glass-blur-sm)) saturate(125%);
     border: 1px solid var(--glass-border-subtle);
     box-shadow: var(--glass-shadow-subtle), var(--glass-highlight);
     color: var(--text-primary);
@@ -192,8 +192,8 @@ html.light {
   /* --- Elevated Modal / Dropdown Glass Surface --- */
   .glass-modal {
     background-color: var(--glass-bg-modal);
-    backdrop-filter: blur(var(--glass-blur-lg)) saturate(140%);
     -webkit-backdrop-filter: blur(var(--glass-blur-lg)) saturate(140%);
+    backdrop-filter: blur(var(--glass-blur-lg)) saturate(140%);
     border: 1px solid var(--glass-border);
     box-shadow: var(--glass-shadow-modal), var(--glass-highlight);
     color: var(--text-primary);
@@ -227,8 +227,8 @@ html.light {
   /* --- Media Overlay Pill (for badges/controls over images/thumbnails) --- */
   .glass-overlay {
     background-color: rgba(10, 12, 18, 0.62);
-    backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.18);
     color: #f8fafc;
   }
@@ -271,8 +271,8 @@ html.light {
     justify-content: center;
     gap: 0.5rem;
     background-color: var(--glass-bg);
-    backdrop-filter: blur(var(--glass-blur-sm));
     -webkit-backdrop-filter: blur(var(--glass-blur-sm));
+    backdrop-filter: blur(var(--glass-blur-sm));
     color: var(--text-primary);
     border: 1px solid var(--glass-border);
     box-shadow: var(--glass-shadow-subtle), var(--glass-highlight);
