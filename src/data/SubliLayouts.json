@@ -76,6 +76,17 @@
                 "https://res.cloudinary.com/dvodxjuwq/image/upload/v1790921796/Smahan_1_mm9ve2.jpg",
                 "https://res.cloudinary.com/dvodxjuwq/image/upload/v1790921796/Smahan_3_qkgv6x.jpg"
             ]
+        },
+        {
+            "id": 8,
+            "title": "ASIA RHYTHM OF SPICES",
+            "thumbnail": "https://res.cloudinary.com/dvodxjuwq/image/upload/v1797577962/ASIA_RHYTHM_OF_SPICES_5_ikzuhf.jpg",
+            "images": [
+                "https://res.cloudinary.com/dvodxjuwq/image/upload/v1797578010/ASIA_RHYTHM_OF_SPICES_2_a5hbry.jpg",
+                "https://res.cloudinary.com/dvodxjuwq/image/upload/v1797577962/ASIA_RHYTHM_OF_SPICES_3_vh9zed.jpg",
+                "https://res.cloudinary.com/dvodxjuwq/image/upload/v1797577962/ASIA_RHYTHM_OF_SPICES_4_ypems1.jpg",
+                "https://res.cloudinary.com/dvodxjuwq/image/upload/v1797577962/ASIA_RHYTHM_OF_SPICES_5_ikzuhf.jpg"
+            ]
         }
     ]
 }

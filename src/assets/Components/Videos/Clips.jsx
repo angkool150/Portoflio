@@ -1,13 +1,11 @@
 import React from 'react'
 import VideoCard from './VideoCard.jsx'
 import data from '../../../data/videoClips.json'
-import { motion } from 'framer-motion';
+import { motion } from 'framer-motion'
 import { useTheme } from '../context/ThemeContext.jsx'
 import { SkeletonCard, SkeletonText } from '../Skeleton/Skeleton.jsx'
 
-
 function Clips({ loading = false }) {
-
     const { isLight } = useTheme()
 
     if (loading) {
@@ -56,9 +54,9 @@ function Clips({ loading = false }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.35 }}
-            className={`w-full min-h-screen ${isLight ? 'text-black' : 'text-white'} px-4 flex flex-col justify-center items-center py-20 md:py-10`}
+            className={`w-full min-h-screen ${isLight ? 'text-black' : 'text-white'} px-4 flex flex-col justify-center items-center py-24 md:py-28`}
         >
-            <div className='max-w-7xl mx-auto mt-16 md:mt-0'>
+            <div className='max-w-7xl mx-auto'>
                 <motion.h1
                     className='font-bold text-3xl md:text-5xl lg:text-[50px] font-sans cursor-pointer text-center pb-5 mt-5'
                     initial={{ textShadow: "0 0 0px rgba(255,255,255,0)" }}
@@ -75,22 +73,12 @@ function Clips({ loading = false }) {
                     Edited Videos
                 </motion.h1>
                 <h1 className='text-center text-sm md:text-base mb-10'>Carefully edited videos that combine storytelling, smooth transitions, and visual impact.</h1>
-
             </div>
 
-            <div className='w-full flex flex-col items-center gap-6 px-4'>
-                <div className='flex flex-wrap justify-center gap-6'>
-                    <VideoCard video={data.videos[0]} />
-                    <VideoCard video={data.videos[1]} />
-                    <VideoCard video={data.videos[2]} />
-                    <VideoCard video={data.videos[3]} />
-                </div>
-                <div className='flex flex-wrap justify-center gap-6'>
-                    <VideoCard video={data.videos[4]} />
-                    <VideoCard video={data.videos[5]} />
-                    <VideoCard video={data.videos[6]} />
-                    <VideoCard video={data.videos[7]} />
-                </div>
+            <div className='w-full max-w-[1400px] mx-auto flex flex-wrap justify-center gap-6 px-4'>
+                {data.videos.map((video) => (
+                    <VideoCard key={video.id || video.url} video={video} />
+                ))}
             </div>
         </motion.div>
     )
