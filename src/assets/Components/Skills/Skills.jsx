@@ -1,22 +1,77 @@
 import React from 'react'
 import Cards from './SkillsCards'
-import { SiBlender, SiCanva, SiGlovo } from "react-icons/si";
+import { SiBlender, SiCanva } from "react-icons/si";
 import { FiGlobe } from "react-icons/fi"
 import Illustrator from '../../Images/Illustrator-logo.png'
 import Capcut from '../../Images/CapCut-Logo-Video-Editing-App-Icon.png'
 import Photoshop from '../../Images/Phooshop-logo.png'
 import AE from '../../Images/AE-logo.png'
 import { motion } from "framer-motion"
-import { useTheme } from '../context/ThemeContext.jsx'
 import { SkeletonCard, SkeletonText } from '../Skeleton/Skeleton.jsx'
 
-
-
-
+const SKILL_CATEGORIES = [
+    {
+        id: 'video-motion',
+        label: 'Video & Motion',
+        subtitle: 'Storytelling, editing & visual effects',
+        items: [
+            {
+                icon: Capcut,
+                title: 'CapCut',
+                description: 'Montages, short films, advertisements, and documentaries.',
+                iconSize: 34,
+            },
+            {
+                icon: AE,
+                title: 'After Effects',
+                description: 'Motion graphics, visual effects, special effects, and compositing.',
+                iconSize: 32,
+            },
+        ],
+    },
+    {
+        id: 'design-layout',
+        label: 'Graphic & Layout',
+        subtitle: 'Branding, pubmats & apparel production',
+        items: [
+            {
+                icon: Photoshop,
+                title: 'Photoshop',
+                description: 'Photo editing and custom layouts for t-shirts, jackets, jerseys, and singlets.',
+                iconSize: 32,
+            },
+            {
+                icon: SiCanva,
+                icon2: Illustrator,
+                title: 'Canva & Illustrator',
+                description: 'Publication materials, tarpaulins, vector layouts, and presentations.',
+                iconSize: 26,
+                icon2Size: 30,
+            },
+        ],
+    },
+    {
+        id: 'web-3d',
+        label: 'Web & 3D',
+        subtitle: 'Interactive interfaces & 3D assets',
+        items: [
+            {
+                icon: FiGlobe,
+                title: 'Web Development',
+                description: 'JavaScript, HTML, CSS, React, and Java.',
+                iconSize: 26,
+            },
+            {
+                icon: SiBlender,
+                title: 'Blender',
+                description: '3D modeling, scene composition, and creative visual assets.',
+                iconSize: 26,
+            },
+        ],
+    },
+]
 
 function Skills({ loading = false }) {
-    const { isLight } = useTheme()
-
     if (loading) {
         return (
             <motion.div
@@ -29,23 +84,23 @@ function Skills({ loading = false }) {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.3 }}
-                className='w-full min-h-screen font-sans py-20 md:py-10 px-4 flex flex-col justify-center'
+                className='w-full min-h-screen font-sans pt-28 pb-20 px-4 sm:px-6 flex flex-col justify-center'
             >
                 <span className="sr-only">Loading skills cards...</span>
-                <div className='flex items-center justify-center flex-col mb-8 md:mb-12 mt-16 md:mt-0'>
-                    <SkeletonText lines={1} widths={['180px']} lineClassName='h-10 md:h-12' className='max-w-[180px] pb-5 mt-30' />
-                    <SkeletonText lines={3} widths={['100%', '88%', '72%']} className='max-w-4xl pt-5' />
+                <div className='flex items-center justify-center flex-col mb-12'>
+                    <SkeletonText lines={1} widths={['180px']} lineClassName='h-10 md:h-12' className='max-w-[180px] pb-4' />
+                    <SkeletonText lines={2} widths={['100%', '76%']} className='max-w-2xl' />
                 </div>
 
-                <div className='w-full max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-4 lg:gap-6 px-2 md:px-4 place-items-center'>
-                    {Array.from({ length: 6 }).map((_, index) => (
+                <div className='w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6'>
+                    {Array.from({ length: 3 }).map((_, index) => (
                         <SkeletonCard
                             key={index}
                             media={false}
                             avatar
                             avatarSize="md"
-                            lines={2}
-                            className='w-full max-w-[430px] min-h-[180px] m-2'
+                            lines={3}
+                            className='w-full min-h-[260px]'
                         />
                     ))}
                 </div>
@@ -54,86 +109,62 @@ function Skills({ loading = false }) {
     }
 
     return (
-        <motion.div
+        <motion.section
             key="skills-content"
             id='skills'
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.35 }}
-            className='w-full min-h-screen font-sans py-20 md:py-10 px-4 flex flex-col justify-center '
+            className='w-full min-h-screen font-sans pt-28 pb-20 px-4 sm:px-6 lg:px-8 flex flex-col justify-center'
         >
-            <div className={` ${isLight ? 'text-black' : 'text-white'} flex items-center justify-center flex-col mb-8 md:mb-12 mt-16 md:mt-0`}>
+            <div className='max-w-6xl mx-auto w-full'>
+                <div className='flex items-center justify-center flex-col text-center mb-12'>
+                    <p className='text-xs font-semibold uppercase tracking-[0.2em] text-theme-muted mb-2'>
+                        Toolkit &amp; Capabilities
+                    </p>
+                    <h1 className='font-bold text-3xl md:text-5xl text-theme-primary tracking-tight'>
+                        Skills
+                    </h1>
+                    <p className='text-theme-secondary text-sm md:text-base mt-4 max-w-2xl leading-relaxed'>
+                        The tools I use are just the foundation; how I use them is what brings ideas to life.
+                        Each piece of software plays a role in creating clean, impactful, and professional visuals.
+                    </p>
+                </div>
 
-                <motion.h1
-                    className={`font-bold text-3xl md:text-5xl lg:text-[50px] font-sans cursor-pointer text-center pb-5 mt-30 ${isLight ? 'text-black' : 'text-white'}`}
-                    initial={{ textShadow: "0 0 0px rgba(255,255,255,0)" }}
-                    whileHover={{
-                        scale: 1.1,
-                        textShadow: isLight ? "0 0 0px rgba(255,255,255,0)" : "0 0 20px rgba(255,255,255,0.8), 0 0 40px rgba(255,255,255,0.6)"
-                    }}
-                    transition={{
-                        type: "spring",
-                        stiffness: 300,
-                        damping: 20
-                    }}
-                >
-                    Skills
-                </motion.h1>
-                <h3 className='text-center text-sm md:text-lg lg:text-[15px] pt-5 max-w-4xl'>
-                    The tools I use are just the foundation;
-                    <br />
-                    how I use them is what brings ideas to life.
-                    <br />
-                    Each piece of software plays a role in creating clean, impactful, and professional visuals.
-                </h3>
+                {/* Grouped Glass Category Panels */}
+                <div className='grid grid-cols-1 lg:grid-cols-3 gap-6'>
+                    {SKILL_CATEGORIES.map((category, idx) => (
+                        <motion.div
+                            key={category.id}
+                            initial={{ opacity: 0, y: 18 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.4, delay: idx * 0.08 }}
+                            className='glass-card rounded-3xl p-6 flex flex-col gap-5'
+                        >
+                            <div className='border-b glass-divider pb-4'>
+                                <h2 className='text-lg font-bold text-theme-primary'>{category.label}</h2>
+                                <p className='text-xs text-theme-muted mt-1'>{category.subtitle}</p>
+                            </div>
+
+                            <div className='flex flex-col gap-3'>
+                                {category.items.map((item) => (
+                                    <Cards
+                                        key={item.title}
+                                        icon={item.icon}
+                                        icon2={item.icon2}
+                                        title={item.title}
+                                        description={item.description}
+                                        iconSize={item.iconSize}
+                                        icon2Size={item.icon2Size}
+                                    />
+                                ))}
+                            </div>
+                        </motion.div>
+                    ))}
+                </div>
             </div>
-
-            {/* Skills Cards */}
-            <div className='w-full max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-4 lg:gap-6 px-2 md:px-4 place-items-center'>
-                <Cards
-                    icon={Capcut}
-                    title={"Capcut"}
-                    description={"Montage, Short Films, Advertisments, Doucmentaries"}
-                    iconSize={80}
-                />
-                <Cards
-                    icon={Photoshop}
-                    title={"Photoshop"}
-                    description={"Edit Photos, Layout T-Shirts, Jackets, Jerseys, Singlets"}
-                    iconSize={60}
-                />
-
-                <Cards
-                    icon={FiGlobe}
-                    title={"Web Development"}
-                    description={"Javascript, HTML, CSS, REACT, JAVA"}
-
-                />
-                <Cards
-                    icon={AE}
-                    title={"After EFfects"}
-                    description={"Simple Motion Graphics, Visual Effects, Special Effects, Compositing"}
-                    iconSize={50}
-
-                />
-                <Cards
-                    icon={SiBlender}
-                    title={"Blender"}
-                    description={"Basic 3D Modelling"}
-                />
-
-                <Cards
-                    icon={SiCanva}
-                    icon2={Illustrator}
-                    title={"Canva, Illustrator"}
-                    description={"Publication Materials, Tarpaulins, Powerpoints"}
-                    icon2Size={60}
-                />
-
-
-            </div>
-
-        </motion.div>
+        </motion.section>
     )
 }
 

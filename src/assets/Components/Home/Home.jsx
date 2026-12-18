@@ -1,12 +1,10 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import { useTheme } from '../context/ThemeContext.jsx'
-import BigLogo from '../../Images/AngkoolLogo/Angkool-Works-and-Effects.svg'
+import BigLogo from '../../Images/AngkoolLogo/angkool-wordmark.svg'
 import { SkeletonBlock, SkeletonText } from '../Skeleton/Skeleton.jsx'
 import { RouteLink } from '../../../router/RouterContext.jsx'
 
 function Home({ isOpen, loading = false, onContactClick }) {
-    const { isLight } = useTheme()
 
     if (loading) {
         return (
@@ -23,13 +21,13 @@ function Home({ isOpen, loading = false, onContactClick }) {
                 className='px-6 sm:px-12 md:px-20 lg:px-32 xl:px-85 pt-20 min-h-screen'
             >
                 <span className="sr-only">Loading hero content...</span>
-                <div className='pt-64 sm:pt-48 md:pt-50'>
+                <div className='pt-52 sm:pt-44 md:pt-48'>
                     <SkeletonBlock className='mx-auto h-24 w-full max-w-4xl sm:h-32 md:h-40' rounded="2xl" />
                 </div>
 
                 <div className='w-full flex flex-col sm:flex-row gap-4 justify-center items-center mt-10'>
-                    <SkeletonBlock className='h-12 w-40 sm:h-13 sm:w-45' rounded="full" />
-                    <SkeletonBlock className='h-12 w-40 sm:h-13 sm:w-45' rounded="full" />
+                    <SkeletonBlock className='h-12 w-44' rounded="full" />
+                    <SkeletonBlock className='h-12 w-44' rounded="full" />
                 </div>
 
                 <div className='flex flex-col items-center px-4'>
@@ -41,7 +39,7 @@ function Home({ isOpen, loading = false, onContactClick }) {
                     <SkeletonText
                         lines={1}
                         widths={['78%']}
-                        className='mt-10 max-w-full sm:max-w-[600px] md:max-w-[700px] lg:max-w-[800px]'
+                        className='mt-8 max-w-full sm:max-w-[600px] md:max-w-[700px] lg:max-w-[800px]'
                     />
                 </div>
             </motion.div>
@@ -59,33 +57,36 @@ function Home({ isOpen, loading = false, onContactClick }) {
         >
             {/* Big Logo */}
             <motion.div
-                initial={{ scale: 0, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 0.6, ease: "easeOut", delay: 0.3 }}
-                className='pt-64 sm:pt-48 md:pt-50'
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
+                className='pt-52 sm:pt-44 md:pt-48'
             >
-                <motion.img
+                <img
                     src={BigLogo}
-                    alt="Angkool Works and Effects"
-                    className={`w-full h-auto transition-all duration-300 cursor-pointer ${isLight ? '' : 'invert brightness-10 hover:drop-shadow-[0_0_30px_rgba(255,255,255,0.8)]'}`}
-                    whileHover={{ scale: 1.05 }}
+                    alt="Angkool Works & Effects"
+                    className="hero-wordmark-glow w-full h-auto cursor-pointer"
                 />
             </motion.div>
 
-            {/* Two Buttons */}
+            {/* Primary & Secondary Actions */}
             <motion.div
-                initial={{ y: 50, opacity: 0 }}
+                initial={{ y: 20, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.5, delay: 0.6 }}
-                className='w-full flex flex-col sm:flex-row gap-4 justify-center items-center mt-10'
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
+                className='w-full flex flex-col sm:flex-row gap-3.5 justify-center items-center mt-10'
             >
-                <button type='button' onClick={onContactClick} className={`${isLight ? 'bg-glass-dark' : 'bg-glass'} border-2 border-white w-40 sm:w-45 h-12 sm:h-13 rounded-3xl text-[15px] sm:text-[16px] font-medium text-white transition-all duration-300 hover:scale-105 ${isLight ? '' : ' hover:shadow-[0_0_20px_rgba(255,255,255,0.6)]'}`}>
+                <button
+                    type='button'
+                    onClick={onContactClick}
+                    className='btn-primary w-44 h-12 rounded-full text-[15px]'
+                >
                     Get in Touch
                 </button>
 
                 <RouteLink
                     to='/#about'
-                    className={`${isLight ? 'bg-glass-dark' : 'bg-glass'} border-2 border-white w-40 sm:w-45 h-12 sm:h-13 rounded-3xl text-[15px] sm:text-[16px] font-medium text-white transition-all duration-300 hover:scale-105 flex items-center justify-center ${isLight ? '' : 'hover:shadow-[0_0_20px_rgba(255,255,255,0.6)]'}`}
+                    className='btn-glass w-44 h-12 rounded-full text-[15px]'
                 >
                     About
                 </RouteLink>
@@ -93,21 +94,20 @@ function Home({ isOpen, loading = false, onContactClick }) {
 
             {/* Description */}
             <motion.div
-                initial={{ y: 50, opacity: 0 }}
+                initial={{ y: 20, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.5, delay: 0.8 }}
-                className={` flex flex-col items-center px-4 ${isLight ? 'text-black' : 'text-white'}`}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1], delay: 0.42 }}
+                className='flex flex-col items-center px-4'
             >
-                <p className='text-center max-w-full sm:max-w-[600px] md:max-w-[700px] lg:max-w-[800px] mt-10 text-[14px] sm:text-[16px] leading-relaxed'>
+                <p className='text-theme-secondary text-center max-w-full sm:max-w-[600px] md:max-w-[700px] lg:max-w-[780px] mt-10 text-[14px] sm:text-[16px] leading-relaxed'>
                     I'm a multi-skilled creative editor specializing in video editing, graphic design, and apparel layouts. From cinematic edits to eye-catching pubmats and custom jersey designs, I turn ideas into visually powerful content.
                 </p>
-                <p className='mb-30 text-center max-w-full sm:max-w-[600px] md:max-w-[700px] lg:max-w-[800px] mt-10 text-[14px] sm:text-[16px] font-bold leading-relaxed'>
-                    I don't just design I create visuals that connect, promote, and stand out.
+                <p className='text-theme-primary mb-28 text-center max-w-full sm:max-w-[600px] md:max-w-[700px] lg:max-w-[780px] mt-6 text-[14px] sm:text-[16px] font-semibold leading-relaxed'>
+                    I don't just design — I create visuals that connect, promote, and stand out.
                 </p>
             </motion.div>
-
         </motion.div>
     )
 }
 
-export default Home 
+export default Home

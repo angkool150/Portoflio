@@ -1,14 +1,10 @@
 import React from 'react'
-import { motion } from 'framer-motion';
-import CertCard from './CertCards.jsx';
+import { motion } from 'framer-motion'
+import CertCard from './CertCards.jsx'
 import cert from '../../../data/certificates.json'
-import { useTheme } from '../context/ThemeContext.jsx'
 import { SkeletonCard, SkeletonText } from '../Skeleton/Skeleton.jsx'
 
-
 function Certificates({ loading = false }) {
-    const { isLight } = useTheme()
-
     if (loading) {
         return (
             <motion.div
@@ -21,23 +17,21 @@ function Certificates({ loading = false }) {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.3 }}
-                className='w-full min-h-screen overflow-x-hidden py-20 md:py-10 flex flex-col items-center justify-center'
+                className='w-full min-h-screen overflow-x-hidden pt-28 pb-20 px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center'
             >
                 <span className="sr-only">Loading certificates...</span>
-                <div className={`${isLight ? 'text-black' : 'text-white'} px-4 mt-16 md:mt-0 w-full`}>
-                    <div className='h-30 flex items-center justify-center'>
-                        <SkeletonText lines={1} widths={['260px']} lineClassName='h-10 md:h-12' className='max-w-[260px]' />
-                    </div>
-                    <SkeletonText lines={2} widths={['100%', '68%']} className='mx-auto mb-10 max-w-3xl px-4' />
+                <div className='max-w-6xl mx-auto w-full'>
+                    <SkeletonText lines={1} widths={['240px']} lineClassName='h-10 md:h-12' className='mx-auto max-w-[240px] pb-4' />
+                    <SkeletonText lines={2} widths={['100%', '68%']} className='mx-auto mb-12 max-w-2xl' />
 
-                    <div className='flex flex-wrap items-center justify-center w-full gap-4 md:gap-6 lg:gap-8 mt-10 md:mt-20'>
-                        {Array.from({ length: 5 }).map((_, index) => (
+                    <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
+                        {Array.from({ length: 6 }).map((_, index) => (
                             <SkeletonCard
                                 key={index}
                                 media
-                                mediaClassName='h-30'
+                                mediaClassName='aspect-[4/3] h-auto'
                                 lines={1}
-                                className='w-full sm:w-80 md:w-72 lg:w-80 h-50 flex-shrink-0'
+                                className='w-full'
                             />
                         ))}
                     </div>
@@ -47,44 +41,28 @@ function Certificates({ loading = false }) {
     }
 
     return (
-        <motion.div
+        <motion.section
             key="certificates-content"
             id='certificates'
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.35 }}
-            className='w-full min-h-screen overflow-x-hidden py-20 md:py-10 flex flex-col items-center justify-center'
+            className='w-full min-h-screen overflow-x-hidden pt-28 pb-20 px-4 sm:px-6 lg:px-8'
         >
-            <div className={`${isLight ? 'text-black' : 'text-white'} px-4 mt-16 md:mt-0 max-w-5xl mx-auto w-full`}>
-                <div className='h-30 flex items-center justify-center'>
-                    <motion.h1
-                        className='font-bold text-3xl md:text-5xl lg:text-[50px] font-sans cursor-pointer text-center pb-5 '
-                        initial={{ textShadow: "0 0 0px rgba(255,255,255,0)" }}
-                        whileHover={{
-                            scale: 1.1,
-                            textShadow: isLight ? "0 0 0px rgba(255,255,255,0)" : "0 0 20px rgba(255,255,255,0.8), 0 0 40px rgba(255,255,255,0.6)"
-                        }}
-                        transition={{
-                            type: "spring",
-                            stiffness: 300,
-                            damping: 20
-                        }}
-                    >
+            <div className='max-w-6xl mx-auto w-full'>
+                <div className='text-center mb-12'>
+                    <p className='text-xs font-semibold uppercase tracking-[0.2em] text-theme-muted mb-2'>
+                        Credentials &amp; Training
+                    </p>
+                    <h1 className='font-bold text-3xl md:text-5xl text-theme-primary tracking-tight'>
                         Certificates
-                    </motion.h1>
+                    </h1>
+                    <p className='text-theme-secondary text-sm md:text-base mt-3 max-w-2xl mx-auto leading-relaxed'>
+                        Recognized certifications that reflect my skills, training, and commitment to continuous growth in my field.
+                    </p>
                 </div>
-                <motion.p
-                    className='text-center mb-10 text-sm md:text-base px-4'
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6, delay: 0.2 }}
-                >
-                    "Recognized certifications that reflect my skills, training, and commitment to continuous growth in my field."
-                </motion.p>
 
-
-                <div className='flex flex-wrap items-center justify-center w-full gap-4 md:gap-6 lg:gap-8 mt-10 md:mt-20'>
+                <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
                     {cert.Certificates.map((item, index) => (
                         <CertCard
                             key={index}
@@ -97,7 +75,7 @@ function Certificates({ loading = false }) {
                     ))}
                 </div>
             </div>
-        </motion.div>
+        </motion.section>
     )
 }
 

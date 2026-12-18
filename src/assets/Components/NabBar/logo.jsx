@@ -1,4 +1,4 @@
-export default function Logo({ src = "/logo.svg", alt = "Logo", size = "default", isLight = false }) {
+export default function Logo({ src = "/logo.svg", alt = "Logo", size = "default", invert = false }) {
     const sizes = {
         sm: "h-8",
         default: "h-10 sm:h-12",
@@ -9,10 +9,14 @@ export default function Logo({ src = "/logo.svg", alt = "Logo", size = "default"
 
     return (
         <div
-            className={`flex items-center justify-center ${!isCustomSize ? sizes[size] : ""} ${isLight ? 'bg-white rounded-full p-2' : ''}`}
-            style={isCustomSize ? { height: size, width: size } : {}}
+            className={`flex items-center justify-center ${!isCustomSize ? sizes[size] : ""}`}
+            style={isCustomSize ? { height: size } : {}}
         >
-            <img src={src} alt={alt} className="h-full w-full object-contain rounded-full" />
+            <img
+                src={src}
+                alt={alt}
+                className={`h-full w-auto object-contain transition-[filter] duration-200 ${invert ? "invert" : ""}`}
+            />
         </div>
     );
 }

@@ -25,11 +25,11 @@ function About({ loading = false, onContactClick }) {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.3 }}
-                className='text-white w-full flex flex-col items-center justify-center min-h-screen py-20 px-6 sm:px-12 relative overflow-hidden'
+                className='text-theme-primary w-full flex flex-col items-center justify-center min-h-screen py-20 px-6 sm:px-12 relative overflow-hidden'
             >
                 <span className="sr-only">Loading profile section...</span>
 
-                <SkeletonAvatar size="portrait" shape="rounded" className='block lg:hidden mb-8 border-2 border-white' />
+                <SkeletonAvatar size="portrait" shape="rounded" className='block lg:hidden mb-8' />
 
                 <div className='flex flex-col lg:flex-row justify-between items-start lg:items-center w-full max-w-[1300px] gap-10 lg:gap-20 relative z-0'>
                     <div className='w-full lg:w-auto'>
@@ -51,12 +51,12 @@ function About({ loading = false, onContactClick }) {
 
                 <div className='flex flex-col sm:flex-row justify-between w-full max-w-[1300px] gap-6 mt-16 relative z-30'>
                     <div className='flex flex-col gap-4 w-full sm:w-auto'>
-                        <SkeletonCard media={false} avatar avatarSize="sm" lines={2} compact className='w-full sm:w-[280px] md:w-[300px] lg:w-[320px] h-[70px] p-3' />
-                        <SkeletonCard media={false} avatar avatarSize="sm" lines={2} compact className='w-full sm:w-[280px] md:w-[300px] lg:w-[320px] h-[70px] p-3' />
+                        <SkeletonCard media={false} avatar avatarSize="sm" lines={2} compact className='w-full sm:w-[280px] md:w-[300px] lg:w-[320px] h-[72px] p-3' />
+                        <SkeletonCard media={false} avatar avatarSize="sm" lines={2} compact className='w-full sm:w-[280px] md:w-[300px] lg:w-[320px] h-[72px] p-3' />
                     </div>
                     <div className='flex flex-col gap-4 w-full sm:w-auto'>
-                        <SkeletonCard media={false} avatar avatarSize="sm" lines={2} compact className='w-full sm:w-[280px] md:w-[300px] lg:w-[320px] h-[70px] p-3' />
-                        <SkeletonCard media={false} avatar avatarSize="sm" lines={2} compact className='w-full sm:w-[280px] md:w-[300px] lg:w-[320px] h-[70px] p-3' />
+                        <SkeletonCard media={false} avatar avatarSize="sm" lines={2} compact className='w-full sm:w-[280px] md:w-[300px] lg:w-[320px] h-[72px] p-3' />
+                        <SkeletonCard media={false} avatar avatarSize="sm" lines={2} compact className='w-full sm:w-[280px] md:w-[300px] lg:w-[320px] h-[72px] p-3' />
                     </div>
                 </div>
             </motion.div>
@@ -70,155 +70,134 @@ function About({ loading = false, onContactClick }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.35 }}
-            className='text-white w-full flex flex-col items-center justify-center min-h-screen py-20 px-6 sm:px-12  relative overflow-hidden'
+            className='text-theme-primary w-full flex flex-col items-center justify-center min-h-screen py-20 px-6 sm:px-12 relative overflow-hidden'
         >
-
-            {/* Preserved original About layout wrapped cleanly so centered photo/circle stay exact */}
             <div className='w-full flex flex-col items-center justify-center min-h-screen relative'>
                 {/* Mobile & MD Photo - visible only below lg */}
                 <motion.div
-                    initial={{ scale: 0.8, opacity: 0 }}
+                    initial={{ scale: 0.94, opacity: 0 }}
                     whileInView={{ scale: 1, opacity: 1 }}
                     transition={{ duration: 0.5 }}
                     viewport={{ once: true }}
                     className='block lg:hidden mb-8'
                 >
-                <motion.img
-                    src={YourPhoto}
-                    alt="Angkool"
-                    className='w-[200px] h-[280px] object-cover object-top rounded-lg border-2 border-white cursor-pointer'
-                    initial={{ filter: 'drop-shadow(0 0 0px rgba(255,255,255,0))' }}
-                    whileHover={{
-                        scale: 1.05,
-                        filter: 'drop-shadow(0 0 25px rgba(255,255,255,0.8))'
-                    }}
-                    transition={{ duration: 0.3 }}
-                />
-            </motion.div>
+                    <img
+                        src={YourPhoto}
+                        alt="Angkool"
+                        className={`profile-photo-glow w-[200px] h-[280px] object-cover object-top rounded-2xl border cursor-pointer ${
+                            isLight ? 'border-slate-900/15' : 'border-white/20'
+                        }`}
+                    />
+                </motion.div>
 
-            {/* Row: Name + Description */}
-            <div className='flex flex-col lg:flex-row justify-between items-start lg:items-center w-full max-w-[1300px] gap-10 lg:gap-20 relative z-0'>
+                {/* Row: Name + Description */}
+                <div className='flex flex-col lg:flex-row justify-between items-start lg:items-center w-full max-w-[1300px] gap-10 lg:gap-20 relative z-0'>
 
-                {/* Left: Name + Socials */}
-                <motion.div
-                    initial={{ x: -100, opacity: 0 }}
-                    whileInView={{ x: 0, opacity: 1 }}
-                    transition={{ duration: 0.6 }}
-                    viewport={{ once: true }}
-                    className='w-full lg:w-auto'
-                >
+                    {/* Left: Name + Socials */}
                     <motion.div
-                        className='flex flex-col gap-0 cursor-pointer'
-                        initial={{ filter: 'drop-shadow(0 0 0px rgba(255,255,255,0))' }}
-                        whileHover={{
-                            filter: isLight ? 'drop-shadow(0 0 0px rgba(255,255,255,0))' : 'drop-shadow(0 0 20px rgba(255,255,255,0.7))'
-                        }}
-                        transition={{ duration: 0.3 }}
+                        initial={{ x: -40, opacity: 0 }}
+                        whileInView={{ x: 0, opacity: 1 }}
+                        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                        viewport={{ once: true }}
+                        className='w-full lg:w-auto'
                     >
-                        <h1 className={`text-5xl sm:text-6xl md:text-7xl lg:text-[90px] font-bold leading-[0.9] ${isLight ? 'text-black' : 'text-white'}`}>ANGKOOL</h1>
-                        <h1 className={`text-5xl sm:text-6xl md:text-7xl lg:text-[90px] font-bold leading-[0.9] ml-10 sm:ml-20 lg:ml-30 ${isLight ? 'text-black' : 'text-white'}`}>TAGUPA</h1>
+                        <div className='name-heading-glow flex flex-col gap-0 w-fit cursor-pointer'>
+                            <h1 className='text-5xl sm:text-6xl md:text-7xl lg:text-[90px] font-bold leading-[0.9] text-theme-primary'>ANGKOOL</h1>
+                            <h1 className='text-5xl sm:text-6xl md:text-7xl lg:text-[90px] font-bold leading-[0.9] ml-10 sm:ml-20 lg:ml-30 text-theme-primary'>TAGUPA</h1>
+                        </div>
+
+                        <div className='mt-6 lg:mt-10 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-x-8'>
+                            <a href="https://www.facebook.com/jannedenzelle.tagupa" target="_blank" rel="noopener noreferrer" className='profile-link-glow flex items-center gap-3 w-fit cursor-pointer'>
+                                <FaFacebook size={18} className='profile-link-icon shrink-0' />
+                                <p className='text-sm'>Angkool Denzelle Tagupa</p>
+                            </a>
+                            <a href="https://www.instagram.com/ice_kooled/" target="_blank" rel="noopener noreferrer" className='profile-link-glow flex items-center gap-3 w-fit cursor-pointer'>
+                                <FaInstagram size={18} className='profile-link-icon shrink-0' />
+                                <p className='text-sm'>@Ice_Kooled</p>
+                            </a>
+                            <a href="https://www.tiktok.com/@angkool_150" target="_blank" rel="noopener noreferrer" className='profile-link-glow flex items-center gap-3 w-fit cursor-pointer'>
+                                <FaTiktok size={18} className='profile-link-icon shrink-0' />
+                                <p className='text-sm'>Angkool Works and Effects</p>
+                            </a>
+                            <a href="https://github.com/angkool150" target="_blank" rel="noopener noreferrer" className='profile-link-glow flex items-center gap-3 w-fit cursor-pointer'>
+                                <FaGithub size={18} className='profile-link-icon shrink-0' />
+                                <p className='text-sm'>angkool150</p>
+                            </a>
+                        </div>
                     </motion.div>
 
-                    <div className={`mt-6 lg:mt-10 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-x-8 ${isLight ? 'text-black' : 'text-white'}`}>
-                        <a href="https://www.facebook.com/jannedenzelle.tagupa" target="_blank" rel="noopener noreferrer" className='flex items-center gap-3 hover:opacity-80 transition-opacity cursor-pointer'>
-                            <FaFacebook size={20} className='shrink-0' />
-                            <p className='text-sm'>Angkool Denzelle Tagupa</p>
-                        </a>
-                        <a href="https://www.instagram.com/ice_kooled/" target="_blank" rel="noopener noreferrer" className='flex items-center gap-3 hover:opacity-80 transition-opacity cursor-pointer'>
-                            <FaInstagram size={20} className='shrink-0' />
-                            <p className='text-sm'>@Ice_Kooled</p>
-                        </a>
-                        <a href="https://www.tiktok.com/@angkool_150" target="_blank" rel="noopener noreferrer" className='flex items-center gap-3 hover:opacity-80 transition-opacity cursor-pointer'>
-                            <FaTiktok size={20} className='shrink-0' />
-                            <p className='text-sm'>Angkool Works and Effects</p>
-                        </a>
-                        <a href="https://github.com/angkool150" target="_blank" rel="noopener noreferrer" className='flex items-center gap-3 hover:opacity-80 transition-opacity cursor-pointer'>
-                            <FaGithub size={20} className='shrink-0' />
-                            <p className='text-sm'>angkool150</p>
-                        </a>
-                    </div>
-                </motion.div>
-
-                {/* Right: Description + Roles */}
-                <motion.div
-                    initial={{ x: 100, opacity: 0 }}
-                    whileInView={{ x: 0, opacity: 1 }}
-                    transition={{ duration: 0.6 }}
-                    viewport={{ once: true }}
-                    className={`w-full lg:w-96 relative z-30 ${isLight ? 'text-black' : 'text-white'}`}
-                >
-                    <p className='text-sm leading-relaxed'>
-                        I'm a passionate all-around editor with experience in video editing, layout design, and custom apparel such as t-shirts, jerseys, and jackets. I focus on delivering high-quality visuals that are both creative and effective.
-                    </p>
-                    <br />
-                    <p className='text-sm leading-relaxed'>
-                        I continuously improve my skills and adapt to new creative challenges, delivering every project with dedication, creativity, and quality.
-                    </p>
-
-                    <div className='flex flex-col pt-6'>
-                        <p className='font-semibold'>Videoeditor</p>
-                        <p className='font-semibold'>Layout Artist</p>
-                        <p className='font-semibold'>3D Artist</p>
-                    </div>
-
-                    <button
-                        type='button'
-                        onClick={onContactClick}
-                        className={`${isLight ? 'bg-black text-white' : 'bg-white text-black'} mt-8 w-fit rounded-3xl border-2 border-white px-6 py-3 text-sm font-semibold transition-transform duration-300 hover:scale-105`}
+                    {/* Right: Description + Roles */}
+                    <motion.div
+                        initial={{ x: 40, opacity: 0 }}
+                        whileInView={{ x: 0, opacity: 1 }}
+                        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                        viewport={{ once: true }}
+                        className='w-full lg:w-96 relative z-30'
                     >
-                        Get in Touch
-                    </button>
+                        <p className='text-sm leading-relaxed text-theme-secondary'>
+                            I'm a passionate all-around editor with experience in video editing, layout design, and custom apparel such as t-shirts, jerseys, and jackets. I focus on delivering high-quality visuals that are both creative and effective.
+                        </p>
+                        <p className='text-sm leading-relaxed text-theme-secondary mt-4'>
+                            I continuously improve my skills and adapt to new creative challenges, delivering every project with dedication, creativity, and quality.
+                        </p>
+
+                        <div className='flex flex-col gap-1 pt-6 text-theme-primary'>
+                            <p className='font-semibold'>Video Editor</p>
+                            <p className='font-semibold'>Layout Artist</p>
+                            <p className='font-semibold'>3D Artist</p>
+                        </div>
+
+                        <button
+                            type='button'
+                            onClick={onContactClick}
+                            className='btn-primary mt-8 rounded-full px-6 py-3 text-sm'
+                        >
+                            Get in Touch
+                        </button>
+                    </motion.div>
+                </div>
+
+                {/* Circle outline - Large screens only */}
+                <div className='pointer-events-none absolute top-[60%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 hidden lg:block'>
+                    <div className={`w-[380px] h-[380px] rounded-full ${isLight ? 'border-slate-900/35 border-2' : 'border-white/30 border-2'}`} />
+                </div>
+
+                {/* Photo - Large screens only */}
+                <motion.div
+                    initial={{ scale: 0.94, opacity: 0 }}
+                    whileInView={{ scale: 1, opacity: 1 }}
+                    transition={{ duration: 0.55 }}
+                    viewport={{ once: true }}
+                    className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 hidden lg:block'
+                >
+                    <img
+                        src={YourPhoto}
+                        alt="Angkool"
+                        className='profile-photo-glow w-[420px] h-[600px] object-cover object-top cursor-pointer'
+                    />
                 </motion.div>
-            </div>
 
-            {/* Circle outline - Large screens only */}
-            <div className='absolute top-[60%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 hidden lg:block'>
-                <div className={`w-[380px] h-[380px] rounded-full  ${isLight ? 'border-black border-4' : 'border-white border-2'}`} />
-            </div>
-
-            {/* Photo - Large screens only */}
-            <motion.div
-                initial={{ scale: 0.8, opacity: 0 }}
-                whileInView={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 0.6 }}
-                viewport={{ once: true }}
-                className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 hidden lg:block'
-            >
-                <motion.img
-                    src={YourPhoto}
-                    alt="Angkool"
-                    className='w-[420px] h-[600px] object-cover object-top cursor-pointer'
-                    initial={{ filter: 'drop-shadow(0 0 0px rgba(255,255,255,0))' }}
-                    whileHover={{
-                        scale: 1.05,
-                        filter: 'drop-shadow(0 0 30px rgba(255,255,255,0.8))'
-                    }}
-                    transition={{ duration: 0.3 }}
-                />
-            </motion.div>
-
-            {/* Bottom: Info Cards */}
-            <motion.div
-                initial={{ y: 50, opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-                viewport={{ once: true }}
-                className='flex flex-col sm:flex-row justify-between w-full max-w-[1300px] gap-6 mt-16 relative z-30'
-            >
-                <div className='flex flex-col gap-4 w-full sm:w-auto'>
-                    <Card icon={<MdLocationOn size={24} className='text-white' />} label="Location" value="Montevista Davao de Oro" />
-                    <Card icon={<BsBriefcase size={24} className='text-white' />} label="Experience" value="3+ Years" />
-                </div>
-                <div className='flex flex-col gap-4 w-full sm:w-auto'>
-                    <Card icon={<FaGraduationCap size={24} className='text-white' />} label="Education" value="BS Information Technology" />
-                    <Card icon={<FaGraduationCap size={24} className='text-white' />} label="NC II" value="Computer System Servicing" />
-                </div>
-            </motion.div>
+                {/* Bottom: Floating Glass Info Cards */}
+                <motion.div
+                    initial={{ y: 24, opacity: 0 }}
+                    whileInView={{ y: 0, opacity: 1 }}
+                    transition={{ duration: 0.5, delay: 0.15 }}
+                    viewport={{ once: true }}
+                    className='flex flex-col sm:flex-row justify-between w-full max-w-[1300px] gap-4 sm:gap-6 mt-16 relative z-30'
+                >
+                    <div className='flex flex-col gap-3.5 w-full sm:w-auto'>
+                        <Card icon={<MdLocationOn size={20} />} label="Location" value="Montevista, Davao de Oro" />
+                        <Card icon={<BsBriefcase size={18} />} label="Experience" value="3+ Years" />
+                    </div>
+                    <div className='flex flex-col gap-3.5 w-full sm:w-auto'>
+                        <Card icon={<FaGraduationCap size={20} />} label="Education" value="BS Information Technology" />
+                        <Card icon={<FaGraduationCap size={20} />} label="NC II" value="Computer System Servicing" />
+                    </div>
+                </motion.div>
             </div>
 
             {/* Interactive Hanging 3D ACES ID Badge */}
             <HangingIdBadge />
-
         </motion.div>
     )
 }

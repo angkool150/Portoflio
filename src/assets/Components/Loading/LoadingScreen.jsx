@@ -1,6 +1,6 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import WhiteLogo from '../../Images/AngkoolLogo/Logo-White.svg'
+import MarkLogo from '../../Images/AngkoolLogo/angkool-mark.svg'
 
 function LoadingScreen() {
     return (
@@ -11,9 +11,9 @@ function LoadingScreen() {
             transition={{ duration: 0.5 }}
         >
             <motion.img
-                src={WhiteLogo}
+                src={MarkLogo}
                 alt="Loading"
-                className='w-32 h-32 mb-8 border-2 border-white rounded-full'
+                className='h-20 w-auto mb-8 object-contain invert'
                 initial={{ scale: 0.8, opacity: 0 }}
                 animate={{
                     scale: [0.8, 1.1, 1],

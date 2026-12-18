@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { useTheme } from '../context/ThemeContext.jsx'
 import { SkeletonCard, SkeletonText } from '../Skeleton/Skeleton.jsx'
 import { FEATURED_PROJECTS } from '../../../data/projects.js'
 import { fetchGitHubReposMap } from '../../../services/githubService.js'
@@ -9,7 +8,6 @@ import ProjectCard from './ProjectCard.jsx'
 import GitHubContributions from './GitHubContributions.jsx'
 
 function Projects({ loading = false }) {
-    const { isLight } = useTheme()
     const [reposMap, setReposMap] = useState({})
 
     useEffect(() => {
@@ -37,7 +35,7 @@ function Projects({ loading = false }) {
                 className="w-full min-h-screen font-sans pt-28 pb-20 px-4 sm:px-6 lg:px-8"
             >
                 <span className="sr-only">Loading projects showcase...</span>
-                <div className="max-w-7xl mx-auto">
+                <div className="max-w-6xl mx-auto">
                     <div className="flex flex-col items-center mb-12">
                         <SkeletonText lines={1} widths={['220px']} lineClassName="h-10 md:h-12" className="max-w-[220px] pb-4" />
                         <SkeletonText lines={2} widths={['100%', '72%']} className="max-w-2xl" />
@@ -61,36 +59,27 @@ function Projects({ loading = false }) {
             transition={{ duration: 0.35 }}
             className="w-full min-h-screen font-sans pt-28 pb-20 px-4 sm:px-6 lg:px-8"
         >
-            <div className="max-w-7xl mx-auto">
+            <div className="max-w-6xl mx-auto">
                 {/* Page Header */}
-                <div className={`flex flex-col items-center text-center mb-12 ${isLight ? 'text-black' : 'text-white'}`}>
-                    <motion.h1
-                        className={`font-bold text-3xl md:text-5xl lg:text-[50px] font-sans cursor-pointer pb-4 ${
-                            isLight ? 'text-black' : 'text-white'
-                        }`}
-                        initial={{ textShadow: '0 0 0px rgba(255,255,255,0)' }}
-                        whileHover={{
-                            scale: 1.08,
-                            textShadow: isLight
-                                ? '0 0 0px rgba(255,255,255,0)'
-                                : '0 0 20px rgba(255,255,255,0.8), 0 0 40px rgba(255,255,255,0.6)',
-                        }}
-                        transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-                    >
+                <div className="flex flex-col items-center text-center mb-12">
+                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-theme-muted mb-2">
+                        Selected Work
+                    </p>
+                    <h1 className="font-bold text-3xl md:text-5xl text-theme-primary tracking-tight">
                         Projects
-                    </motion.h1>
-                    <p className="text-sm md:text-base max-w-2xl leading-relaxed">
-                        Pinned featured repositories from my GitHub—click any card to inspect the full case study.
+                    </h1>
+                    <p className="text-sm md:text-base text-theme-secondary max-w-2xl leading-relaxed mt-3">
+                        Pinned featured repositories from my GitHub — select any card to inspect the full case study.
                     </p>
                 </div>
 
                 {/* Featured Projects Section */}
-                <section aria-labelledby="featured-projects-heading" className="mb-16">
-                    <div className={`mb-8 ${isLight ? 'text-black' : 'text-white'}`}>
-                        <p className={`text-xs font-semibold uppercase tracking-[0.2em] ${isLight ? 'text-black/65' : 'text-white/65'}`}>
+                <section aria-labelledby="featured-projects-heading" className="mb-14">
+                    <div className="mb-6">
+                        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-theme-muted">
                             Pinned on GitHub
                         </p>
-                        <h2 id="featured-projects-heading" className="text-2xl sm:text-3xl font-bold mt-1">
+                        <h2 id="featured-projects-heading" className="text-2xl sm:text-3xl font-bold mt-1 text-theme-primary">
                             Featured Projects
                         </h2>
                     </div>

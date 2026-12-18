@@ -6,9 +6,9 @@ import { useTheme } from '../context/ThemeContext.jsx'
 import { RouteLink } from '../../../router/RouterContext.jsx'
 
 function CategoryIcon({ category }) {
-    if (category === 'Game Development') return <FaGamepad size={28} className="text-white/85" />
-    if (category === 'Software') return <FaTerminal size={26} className="text-white/85" />
-    return <FaGlobe size={26} className="text-white/85" />
+    if (category === 'Game Development') return <FaGamepad size={26} className="text-theme-primary" />
+    if (category === 'Software') return <FaTerminal size={24} className="text-theme-primary" />
+    return <FaGlobe size={24} className="text-theme-primary" />
 }
 
 function ProjectCard({ project, liveRepo, index = 0 }) {
@@ -22,50 +22,47 @@ function ProjectCard({ project, liveRepo, index = 0 }) {
 
     return (
         <motion.article
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.45, delay: Math.min(index * 0.06, 0.3) }}
-            whileHover={{
-                y: -6,
-                boxShadow: isLight
-                    ? '0 20px 45px -12px rgba(0, 0, 0, 0.5)'
-                    : '0 0 28px rgba(255, 255, 255, 0.45), 0 0 54px rgba(255, 255, 255, 0.18)',
-            }}
-            className={`group relative flex flex-col rounded-2xl border-2 border-white/80 overflow-hidden text-white transition-all duration-300 ${
-                isLight ? 'bg-glass-dark' : 'bg-glass'
-            }`}
+            transition={{ duration: 0.4, delay: Math.min(index * 0.05, 0.25) }}
+            className="group glass-card glass-interactive relative flex flex-col rounded-2xl overflow-hidden"
         >
-            {/* Primary clickable area navigates to dynamic Project Details page in the same tab */}
+            {/* Primary clickable area navigates to Project Details */}
             <RouteLink
                 to={detailPath}
-                className="flex flex-col flex-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+                className="flex flex-col flex-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
                 aria-label={`View ${project.name} project details`}
             >
-                {/* Thumbnail or frosted technical preview header */}
-                <div className="relative h-48 w-full overflow-hidden border-b border-white/25 bg-black/35">
+                {/* Thumbnail or clean technical preview header */}
+                <div className={`relative h-48 w-full overflow-hidden border-b glass-divider ${isLight ? 'bg-slate-200/60' : 'bg-black/35'}`}>
                     {hasThumb ? (
                         <img
                             src={project.thumbnail}
                             alt={`${project.name} preview`}
                             loading="lazy"
                             onError={() => setImgFailed(true)}
-                            className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                            className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                         />
                     ) : (
-                        <div className="relative flex h-full w-full flex-col items-center justify-center gap-3 px-6 text-center bg-gradient-to-br from-white/10 via-black/30 to-white/5">
+                        <div className={`relative flex h-full w-full flex-col items-center justify-center gap-3 px-6 text-center ${
+                            isLight
+                                ? 'bg-gradient-to-br from-slate-200/70 via-white/60 to-slate-300/60'
+                                : 'bg-gradient-to-br from-white/[0.06] via-black/30 to-white/[0.03]'
+                        }`}>
                             <div
                                 className="pointer-events-none absolute inset-0 opacity-20"
                                 style={{
-                                    backgroundImage:
-                                        'radial-gradient(rgba(255,255,255,0.45) 1px, transparent 1px)',
+                                    backgroundImage: isLight
+                                        ? 'radial-gradient(rgba(15,23,42,0.35) 1px, transparent 1px)'
+                                        : 'radial-gradient(rgba(255,255,255,0.4) 1px, transparent 1px)',
                                     backgroundSize: '18px 18px',
                                 }}
                             />
-                            <div className="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/50 bg-white/10 backdrop-blur-md transition-transform duration-300 group-hover:scale-110">
+                            <div className="glass-nested relative z-10 flex h-13 w-13 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:-translate-y-0.5">
                                 <CategoryIcon category={project.category} />
                             </div>
-                            <div className="relative z-10 flex items-center gap-2 text-xs font-medium tracking-wider uppercase text-white/75">
+                            <div className="relative z-10 flex items-center gap-2 text-xs font-medium tracking-wider uppercase text-theme-muted">
                                 <FaCode size={12} />
                                 <span>{primaryLanguage || project.category}</span>
                             </div>
@@ -74,13 +71,13 @@ function ProjectCard({ project, liveRepo, index = 0 }) {
 
                     {/* Top overlay badges */}
                     <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                        <span className="rounded-full border border-white/50 bg-black/65 px-3 py-1 text-[11px] font-semibold tracking-wide text-white backdrop-blur-md">
+                        <span className="glass-overlay rounded-full px-3 py-1 text-[11px] font-semibold tracking-wide">
                             {project.category}
                         </span>
 
                         {stars > 0 && (
-                            <span className="inline-flex items-center gap-1 rounded-full border border-white/40 bg-black/65 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-md">
-                                <FaStar size={11} className="text-white" />
+                            <span className="glass-overlay inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold">
+                                <FaStar size={11} />
                                 {stars}
                             </span>
                         )}
@@ -90,16 +87,16 @@ function ProjectCard({ project, liveRepo, index = 0 }) {
                 {/* Card Body */}
                 <div className="flex flex-1 flex-col p-5">
                     <div className="flex items-start justify-between gap-2">
-                        <h3 className="text-lg sm:text-xl font-bold leading-snug text-white group-hover:drop-shadow-[0_0_12px_rgba(255,255,255,0.65)] transition-all">
+                        <h3 className="text-lg font-bold leading-snug text-theme-primary">
                             {project.name}
                         </h3>
                         <FiArrowUpRight
-                            size={20}
-                            className="shrink-0 mt-1 text-white/75 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
+                            size={18}
+                            className="shrink-0 mt-1 text-theme-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-theme-primary"
                         />
                     </div>
 
-                    <p className="mt-2.5 text-sm leading-relaxed text-white/85 line-clamp-3">
+                    <p className="mt-2 text-sm leading-relaxed text-theme-secondary line-clamp-3">
                         {project.shortDescription}
                     </p>
 
@@ -108,13 +105,13 @@ function ProjectCard({ project, liveRepo, index = 0 }) {
                         {project.technologies.slice(0, 4).map((tech) => (
                             <span
                                 key={tech}
-                                className="rounded-full border border-white/35 bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-white/95"
+                                className="glass-nested rounded-full px-2.5 py-0.5 text-[11px] font-medium text-theme-secondary"
                             >
                                 {tech}
                             </span>
                         ))}
                         {project.technologies.length > 4 && (
-                            <span className="rounded-full border border-white/25 bg-white/5 px-2.5 py-0.5 text-[11px] font-medium text-white/75">
+                            <span className="glass-nested rounded-full px-2.5 py-0.5 text-[11px] font-medium text-theme-muted">
                                 +{project.technologies.length - 4}
                             </span>
                         )}
@@ -123,24 +120,24 @@ function ProjectCard({ project, liveRepo, index = 0 }) {
             </RouteLink>
 
             {/* Card Footer Actions */}
-            <div className="flex items-center justify-between gap-2 border-t border-white/20 px-5 py-3 bg-black/15">
+            <div className="flex items-center justify-between gap-2 border-t glass-divider px-5 py-3 bg-[var(--glass-bg-nested)]">
                 <a
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-xs font-semibold text-white/90 hover:text-white transition-colors"
+                    className="inline-flex items-center gap-2 text-xs font-semibold text-theme-primary hover:opacity-75 transition-opacity"
                 >
                     <FaGithub size={15} />
-                    <span>GitHub Repo</span>
+                    <span>GitHub</span>
                 </a>
 
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2.5">
                     {project.liveUrl && (
                         <a
                             href={project.liveUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-xs font-medium text-white/80 hover:text-white transition-colors"
+                            className="inline-flex items-center gap-1 text-xs font-medium text-theme-secondary hover:text-theme-primary transition-colors"
                             aria-label={`Visit live website for ${project.name}`}
                         >
                             <FiExternalLink size={13} />
@@ -149,7 +146,7 @@ function ProjectCard({ project, liveRepo, index = 0 }) {
                     )}
                     <RouteLink
                         to={detailPath}
-                        className="inline-flex items-center gap-1 rounded-full border border-white/50 bg-white/10 px-3 py-1 text-xs font-semibold text-white hover:bg-white hover:text-black transition-all"
+                        className="btn-primary rounded-full px-3.5 py-1 text-xs"
                     >
                         <span>Details</span>
                         <FiArrowUpRight size={13} />

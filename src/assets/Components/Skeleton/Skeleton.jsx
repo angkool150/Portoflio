@@ -26,8 +26,8 @@ function useSkeletonTone() {
     const { isLight } = useTheme()
 
     return isLight
-        ? 'border-black/10 bg-black/10'
-        : 'border-white/10 bg-white/15'
+        ? 'border-slate-900/10 bg-slate-900/[0.08]'
+        : 'border-white/10 bg-white/[0.10]'
 }
 
 export const SkeletonBlock = memo(function SkeletonBlock({
@@ -95,15 +95,12 @@ export const SkeletonCard = memo(function SkeletonCard({
     lines = 2,
     compact = false,
 }) {
-    const { isLight } = useTheme()
-
     return (
         <div
             aria-hidden="true"
             className={cx(
-                'rounded-2xl border p-4',
+                'glass-subtle rounded-2xl p-4',
                 compact ? 'space-y-3' : 'space-y-4',
-                isLight ? 'border-white/40 bg-black/20' : 'border-white/30 bg-white/10',
                 className
             )}
         >
@@ -125,7 +122,6 @@ export const SkeletonTable = memo(function SkeletonTable({
     columns = 4,
     className = '',
 }) {
-    const { isLight } = useTheme()
     const cells = Array.from({ length: columns })
 
     return (
@@ -133,12 +129,11 @@ export const SkeletonTable = memo(function SkeletonTable({
             role="table"
             aria-hidden="true"
             className={cx(
-                'w-full overflow-hidden rounded-2xl border',
-                isLight ? 'border-white/40 bg-black/20' : 'border-white/30 bg-white/10',
+                'glass-subtle w-full overflow-hidden rounded-2xl',
                 className
             )}
         >
-            <div role="row" className="grid gap-4 border-b border-white/20 p-4" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
+            <div role="row" className="grid gap-4 border-b glass-divider p-4" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
                 {cells.map((_, index) => (
                     <SkeletonBlock key={index} className="h-4 w-3/4" rounded="full" />
                 ))}
@@ -147,7 +142,7 @@ export const SkeletonTable = memo(function SkeletonTable({
                 <div
                     key={rowIndex}
                     role="row"
-                    className="grid gap-4 border-b border-white/10 p-4 last:border-b-0"
+                    className="grid gap-4 border-b glass-divider p-4 last:border-b-0"
                     style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
                 >
                     {cells.map((_, cellIndex) => (

@@ -16,35 +16,42 @@ const CELL_SIZE = 13
 const CELL_GAP = 4
 const COLUMN_PITCH = CELL_SIZE + CELL_GAP
 
-const LEVEL_CLASSES = [
-    'bg-white/[0.06] border border-white/15',
-    'bg-white/25 border border-white/30',
-    'bg-white/50 border border-white/45',
-    'bg-white/75 border border-white/70',
-    'bg-white border border-white shadow-[0_0_8px_rgba(255,255,255,0.65)]',
+const DARK_LEVEL_CLASSES = [
+    'bg-white/[0.06] border border-white/10',
+    'bg-white/25 border border-white/20',
+    'bg-white/45 border border-white/35',
+    'bg-white/70 border border-white/55',
+    'bg-white border border-white/90',
+]
+
+const LIGHT_LEVEL_CLASSES = [
+    'bg-slate-900/[0.06] border border-slate-900/10',
+    'bg-slate-900/20 border border-slate-900/15',
+    'bg-slate-900/45 border border-slate-900/25',
+    'bg-slate-900/70 border border-slate-900/45',
+    'bg-slate-900 border border-slate-900',
 ]
 
 function StatCard({ label, value, unit, icon, delay = 0 }) {
     return (
         <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.35, delay }}
-            whileHover={{ y: -3, borderColor: 'rgba(255,255,255,0.75)' }}
-            className="rounded-xl border border-white/35 bg-white/[0.07] p-4 sm:p-5 backdrop-blur-md transition-all duration-300"
+            className="glass-nested glass-nested-interactive rounded-2xl p-4 sm:p-5"
         >
             <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/70">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-theme-muted">
                     {label}
                 </span>
-                <span className="text-white/70">{icon}</span>
+                <span className="text-theme-muted">{icon}</span>
             </div>
             <div className="mt-3 flex items-baseline gap-1.5">
-                <span className="text-2xl sm:text-3xl font-bold tracking-tight text-white tabular-nums">
+                <span className="text-2xl sm:text-3xl font-bold tracking-tight text-theme-primary tabular-nums">
                     {value.toLocaleString()}
                 </span>
-                <span className="text-xs sm:text-sm font-medium text-white/70">{unit}</span>
+                <span className="text-xs sm:text-sm font-medium text-theme-muted">{unit}</span>
             </div>
         </motion.div>
     )
@@ -58,6 +65,8 @@ function GitHubContributions({ username = GITHUB_USERNAME }) {
     const [error, setError] = useState('')
     const [tooltip, setTooltip] = useState(null)
     const scrollAreaRef = useRef(null)
+
+    const levelClasses = isLight ? LIGHT_LEVEL_CLASSES : DARK_LEVEL_CLASSES
 
     const loadData = useCallback(
         async (forceRefresh = false, signal) => {
@@ -112,34 +121,32 @@ function GitHubContributions({ username = GITHUB_USERNAME }) {
     return (
         <motion.section
             aria-labelledby="github-contributions-heading"
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.12 }}
-            transition={{ duration: 0.5 }}
-            className={`w-full rounded-2xl border-2 border-white/80 p-5 sm:p-7 lg:p-8 text-white ${
-                isLight ? 'bg-glass-dark' : 'bg-glass'
-            }`}
+            transition={{ duration: 0.45 }}
+            className="glass-card w-full rounded-3xl p-5 sm:p-7 lg:p-8"
         >
             {/* Header Bar */}
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-white/20">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b glass-divider">
                 <div className="flex items-start sm:items-center gap-3.5">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-white/80 bg-black/45 shadow-[0_0_16px_rgba(255,255,255,0.2)]">
-                        <FaGithub size={24} className="text-white" />
+                    <div className="glass-nested flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-theme-primary">
+                        <FaGithub size={22} />
                     </div>
                     <div>
                         <div className="flex flex-wrap items-center gap-2.5">
                             <h2
                                 id="github-contributions-heading"
-                                className="text-base sm:text-lg font-bold tracking-[0.08em] uppercase text-white"
+                                className="text-base sm:text-lg font-bold tracking-[0.06em] uppercase text-theme-primary"
                             >
                                 GitHub Contributions
                             </h2>
-                            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/40 bg-white/10 px-2.5 py-0.5 text-xs font-medium text-white/95">
-                                <span className="h-1.5 w-1.5 rounded-full bg-white shadow-[0_0_6px_rgba(255,255,255,0.9)]" />
+                            <span className="glass-nested inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium text-theme-secondary">
+                                <span className={`h-1.5 w-1.5 rounded-full ${isLight ? 'bg-slate-900' : 'bg-white'}`} />
                                 @{username}
                             </span>
                         </div>
-                        <p className="mt-1 text-xs sm:text-sm text-white/75">
+                        <p className="mt-1 text-xs sm:text-sm text-theme-secondary">
                             Code activity, commit history &amp; open-source project contributions
                         </p>
                     </div>
@@ -149,10 +156,10 @@ function GitHubContributions({ username = GITHUB_USERNAME }) {
                     href={GITHUB_PROFILE_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex w-fit items-center gap-2 rounded-xl border border-white/60 bg-white/10 px-4 py-2 text-xs sm:text-sm font-semibold text-white transition-all duration-300 hover:bg-white hover:text-black hover:shadow-[0_0_18px_rgba(255,255,255,0.45)]"
+                    className="btn-glass w-fit rounded-xl px-4 py-2 text-xs sm:text-sm"
                 >
                     <span>View GitHub Profile</span>
-                    <FiExternalLink size={15} />
+                    <FiExternalLink size={14} />
                 </a>
             </div>
 
@@ -174,17 +181,17 @@ function GitHubContributions({ username = GITHUB_USERNAME }) {
                 </div>
             )}
 
-            {/* Error State (only when no real cached data exists) */}
+            {/* Error State */}
             {!loading && error && !view && (
-                <div className="mt-6 rounded-xl border border-white/35 bg-black/25 p-6 text-center">
-                    <p className="text-sm sm:text-base font-medium text-white">{error}</p>
-                    <p className="mt-1.5 text-xs sm:text-sm text-white/70">
+                <div className="glass-nested mt-6 rounded-2xl p-6 text-center">
+                    <p className="text-sm sm:text-base font-medium text-theme-primary">{error}</p>
+                    <p className="mt-1.5 text-xs sm:text-sm text-theme-muted">
                         Live contribution counts are fetched directly from GitHub without fabricated placeholders.
                     </p>
                     <button
                         type="button"
                         onClick={() => loadData(true)}
-                        className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/10 px-5 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-white hover:text-black transition-all cursor-pointer"
+                        className="btn-primary mt-4 rounded-full px-5 py-2 text-xs sm:text-sm"
                     >
                         <FiRefreshCw size={14} />
                         <span>Retry</span>
@@ -195,35 +202,35 @@ function GitHubContributions({ username = GITHUB_USERNAME }) {
             {/* Loaded Data View */}
             {view && (
                 <div className="mt-6 space-y-6">
-                    {/* 4 Glassmorphic Statistics Cards */}
+                    {/* 4 Nested Statistics Tiles (no double blur) */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
                         <StatCard
                             label={totalLabel}
                             value={view.stats.totalContributions}
                             unit={view.stats.totalContributions === 1 ? 'contribution' : 'contributions'}
-                            icon={<FiCalendar size={17} />}
+                            icon={<FiCalendar size={16} />}
                             delay={0}
                         />
                         <StatCard
                             label="Current Streak"
                             value={view.stats.currentStreak}
                             unit={view.stats.currentStreak === 1 ? 'day' : 'days'}
-                            icon={<FaFire size={16} />}
-                            delay={0.05}
+                            icon={<FaFire size={15} />}
+                            delay={0.04}
                         />
                         <StatCard
                             label="Longest Streak"
                             value={view.stats.longestStreak}
                             unit={view.stats.longestStreak === 1 ? 'day' : 'days'}
-                            icon={<FaTrophy size={16} />}
-                            delay={0.1}
+                            icon={<FaTrophy size={15} />}
+                            delay={0.08}
                         />
                         <StatCard
                             label="Active Days"
                             value={view.stats.activeDays}
                             unit={view.stats.activeDays === 1 ? 'day' : 'days'}
-                            icon={<FiGitCommit size={18} />}
-                            delay={0.15}
+                            icon={<FiGitCommit size={17} />}
+                            delay={0.12}
                         />
                     </div>
 
@@ -235,10 +242,10 @@ function GitHubContributions({ username = GITHUB_USERNAME }) {
                                 role="tab"
                                 aria-selected={selectedYear === 'last'}
                                 onClick={() => setSelectedYear('last')}
-                                className={`rounded-lg px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
+                                className={`rounded-xl px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition-all duration-150 cursor-pointer ${
                                     selectedYear === 'last'
-                                        ? 'bg-white text-black shadow-[0_0_16px_rgba(255,255,255,0.55)]'
-                                        : 'border border-white/30 bg-white/10 text-white/85 hover:bg-white/20 hover:text-white'
+                                        ? 'btn-primary'
+                                        : 'glass-nested glass-nested-interactive text-theme-secondary'
                                 }`}
                             >
                                 Last Year
@@ -253,10 +260,10 @@ function GitHubContributions({ username = GITHUB_USERNAME }) {
                                         role="tab"
                                         aria-selected={active}
                                         onClick={() => setSelectedYear(String(year))}
-                                        className={`rounded-lg px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer tabular-nums ${
+                                        className={`rounded-xl px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition-all duration-150 cursor-pointer tabular-nums ${
                                             active
-                                                ? 'bg-white text-black shadow-[0_0_16px_rgba(255,255,255,0.55)]'
-                                                : 'border border-white/30 bg-white/10 text-white/85 hover:bg-white/20 hover:text-white'
+                                                ? 'btn-primary'
+                                                : 'glass-nested glass-nested-interactive text-theme-secondary'
                                         }`}
                                     >
                                         {year}
@@ -269,7 +276,7 @@ function GitHubContributions({ username = GITHUB_USERNAME }) {
                             <button
                                 type="button"
                                 onClick={() => loadData(true)}
-                                className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/10 px-3 py-1 text-[11px] font-medium text-white/85 hover:bg-white/20 transition-colors cursor-pointer"
+                                className="glass-nested glass-nested-interactive inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium text-theme-secondary cursor-pointer"
                             >
                                 <FiRefreshCw size={12} />
                                 <span>Showing cached snapshot • Refresh</span>
@@ -281,7 +288,7 @@ function GitHubContributions({ username = GITHUB_USERNAME }) {
                     <div
                         ref={scrollAreaRef}
                         onScroll={clearTooltip}
-                        className="w-full overflow-x-auto rounded-xl border border-white/25 bg-black/25 p-4 sm:p-5"
+                        className="glass-nested w-full overflow-x-auto rounded-2xl p-4 sm:p-5"
                     >
                         <div className="inline-flex flex-col min-w-max">
                             {/* Month Labels Row */}
@@ -289,7 +296,7 @@ function GitHubContributions({ username = GITHUB_USERNAME }) {
                                 {view.monthLabels.map((m) => (
                                     <span
                                         key={`${m.label}-${m.weekIndex}`}
-                                        className="absolute top-0 text-[11px] font-medium text-white/70 select-none"
+                                        className="absolute top-0 text-[11px] font-medium text-theme-muted select-none"
                                         style={{ left: `${m.weekIndex * COLUMN_PITCH}px` }}
                                     >
                                         {m.label}
@@ -299,9 +306,8 @@ function GitHubContributions({ username = GITHUB_USERNAME }) {
 
                             {/* Day Labels + Heatmap Columns */}
                             <div className="flex items-start">
-                                {/* Days of week column */}
                                 <div
-                                    className="mr-2 grid w-7 shrink-0 text-[11px] font-medium text-white/65 select-none"
+                                    className="mr-2 grid w-7 shrink-0 text-[11px] font-medium text-theme-muted select-none"
                                     style={{
                                         gridTemplateRows: `repeat(7, ${CELL_SIZE}px)`,
                                         rowGap: `${CELL_GAP}px`,
@@ -316,7 +322,6 @@ function GitHubContributions({ username = GITHUB_USERNAME }) {
                                     <span />
                                 </div>
 
-                                {/* Weeks columns */}
                                 <div className="flex" style={{ gap: `${CELL_GAP}px` }}>
                                     {view.weeks.map((week, weekIdx) => (
                                         <div
@@ -355,8 +360,8 @@ function GitHubContributions({ username = GITHUB_USERNAME }) {
                                                         onBlur={clearTooltip}
                                                         aria-label={`${countText} on ${formatContributionDate(day.date)}`}
                                                         style={{ width: CELL_SIZE, height: CELL_SIZE }}
-                                                        className={`rounded-[3px] transition-transform duration-150 hover:scale-125 focus:scale-125 focus:outline-none focus-visible:ring-1 focus-visible:ring-white cursor-pointer ${
-                                                            LEVEL_CLASSES[day.level] || LEVEL_CLASSES[0]
+                                                        className={`rounded-[3px] transition-transform duration-150 hover:scale-125 focus:scale-125 focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--focus-ring)] cursor-pointer ${
+                                                            levelClasses[day.level] || levelClasses[0]
                                                         }`}
                                                     />
                                                 )
@@ -369,15 +374,15 @@ function GitHubContributions({ username = GITHUB_USERNAME }) {
                     </div>
 
                     {/* Footer Status & Intensity Legend */}
-                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-1 text-xs text-white/75">
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-1 text-xs text-theme-muted">
                         <div className="inline-flex items-center gap-2">
-                            <HiOutlineSparkles size={15} className="shrink-0 text-white/80" />
+                            <HiOutlineSparkles size={15} className="shrink-0" />
                             <span>Showing real-time commits, pull requests &amp; repositories</span>
                         </div>
 
                         <div className="inline-flex items-center gap-1.5 self-end sm:self-auto">
-                            <span className="mr-1 text-white/70">Less</span>
-                            {LEVEL_CLASSES.map((cls, level) => (
+                            <span className="mr-1">Less</span>
+                            {levelClasses.map((cls, level) => (
                                 <span
                                     key={level}
                                     aria-hidden="true"
@@ -385,7 +390,7 @@ function GitHubContributions({ username = GITHUB_USERNAME }) {
                                     className={`inline-block rounded-[3px] ${cls}`}
                                 />
                             ))}
-                            <span className="ml-1 text-white/70">More</span>
+                            <span className="ml-1">More</span>
                         </div>
                     </div>
                 </div>
@@ -395,17 +400,17 @@ function GitHubContributions({ username = GITHUB_USERNAME }) {
             {tooltip && (
                 <div
                     role="tooltip"
-                    className="pointer-events-none fixed z-50 -translate-x-1/2 -translate-y-full rounded-lg border border-white/60 bg-black/90 px-3 py-1.5 text-xs text-white shadow-[0_6px_24px_rgba(0,0,0,0.6)] backdrop-blur-md whitespace-nowrap"
+                    className="glass-modal pointer-events-none fixed z-50 -translate-x-1/2 -translate-y-full rounded-xl px-3 py-1.5 text-xs whitespace-nowrap"
                     style={{ left: `${tooltip.x}px`, top: `${tooltip.y}px` }}
                 >
-                    <span className="font-semibold">
+                    <span className="font-semibold text-theme-primary">
                         {tooltip.day.count === 0
                             ? 'No contributions'
                             : tooltip.day.count === 1
                               ? '1 contribution'
                               : `${tooltip.day.count} contributions`}
                     </span>
-                    <span className="text-white/70"> on {formatContributionDate(tooltip.day.date)}</span>
+                    <span className="text-theme-muted"> on {formatContributionDate(tooltip.day.date)}</span>
                 </div>
             )}
         </motion.section>

@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import WhiteLogo from '../../Images/AngkoolLogo/Logo-White.svg'
-import BlackLogo from '../../Images/AngkoolLogo/Logo-Black.svg'
+import MarkLogo from '../../Images/AngkoolLogo/angkool-mark.svg'
 import Logo from './logo.jsx'
 import { FiSun, FiMoon, FiMenu, FiX } from "react-icons/fi"
 import { useTheme } from '../context/ThemeContext.jsx'
@@ -64,106 +63,102 @@ function NavBar({ isOpen, setIsOpen }) {
     }
 
     return (
-        <motion.nav
-            aria-label="Primary navigation"
-            initial={{ y: -100, opacity: 0 }}
+        <motion.header
+            initial={{ y: -24, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-            className='fixed top-0 left-0 w-screen h-16 border-b border-white flex items-center justify-between z-50'
-            style={{
-                backgroundColor: isLight ? 'rgba(0, 0, 0, 0.85)' : 'rgba(255, 255, 255, 0.15)',
-                backdropFilter: 'blur(12px)',
-                WebkitBackdropFilter: 'blur(12px)',
-                boxShadow: '0 4px 20px rgba(255, 255, 255, 0.35)',
-                transition: 'background-color 0.3s ease'
-            }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed top-3 inset-x-3 sm:inset-x-6 z-50 pointer-events-none"
         >
-            <RouteLink
-                to='/'
-                onClick={() => handleNavClick(NAV_ITEMS[0], true)}
-                className='ml-5 cursor-pointer'
-                aria-label="Go to Home"
+            <nav
+                aria-label="Primary navigation"
+                className="glass-nav pointer-events-auto mx-auto max-w-6xl h-14 sm:h-15 rounded-2xl px-4 sm:px-5 flex items-center justify-between"
             >
-                <Logo src={isLight ? BlackLogo : WhiteLogo} alt="Logo" size={40} isLight={isLight} />
-            </RouteLink>
-
-            {/* Desktop Menu */}
-            <div className='hidden md:flex gap-5 lg:gap-6 items-center font-medium text-white text-[15px] lg:text-[16px] mr-5'>
-                {NAV_ITEMS.map((item) => {
-                    const active = isItemActive(item)
-                    return (
-                        <RouteLink
-                            key={item.id}
-                            to={item.to}
-                            onClick={() => handleNavClick(item)}
-                            aria-current={active ? 'page' : undefined}
-                            className={`relative py-1 cursor-pointer transition-colors ${
-                                active ? 'text-white font-semibold' : 'text-white/80 hover:text-white'
-                            }`}
-                        >
-                            {item.label}
-                            {active && (
-                                <motion.span
-                                    layoutId="desktop-nav-active"
-                                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                                    className="absolute left-0 right-0 -bottom-0.5 h-[2px] rounded-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.9)]"
-                                />
-                            )}
-                        </RouteLink>
-                    )
-                })}
-
-                {/* Desktop Theme Toggle */}
-                <button
-                    type='button'
-                    onClick={toggleTheme}
-                    aria-label={isLight ? 'Switch to dark mode' : 'Switch to light mode'}
-                    className='border-white border-2 w-10 h-10 flex items-center justify-center rounded-full text-white hover:bg-white hover:text-black transition-colors cursor-pointer'
+                <RouteLink
+                    to='/'
+                    onClick={() => handleNavClick(NAV_ITEMS[0], true)}
+                    className='flex items-center cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2'
+                    aria-label="Go to Home"
                 >
-                    {isLight ? <FiMoon size={20} /> : <FiSun size={20} />}
-                </button>
-            </div>
+                    <Logo src={MarkLogo} alt="Angkool Logo" size={28} invert={!isLight} />
+                </RouteLink>
 
-            {/* Mobile Menu Button & Theme Toggle */}
-            <div className='md:hidden flex items-center gap-3 mr-5'>
+                {/* Desktop Menu */}
+                <div className='hidden md:flex items-center gap-1 lg:gap-1.5 text-[14px] lg:text-[15px] font-medium'>
+                    {NAV_ITEMS.map((item) => {
+                        const active = isItemActive(item)
+                        return (
+                            <RouteLink
+                                key={item.id}
+                                to={item.to}
+                                onClick={() => handleNavClick(item)}
+                                aria-current={active ? 'page' : undefined}
+                                className={`relative px-3.5 py-1.5 rounded-xl cursor-pointer transition-colors duration-200 ${active
+                                        ? 'text-theme-primary font-semibold'
+                                        : 'text-theme-secondary hover:text-theme-primary'
+                                    }`}
+                            >
+                                {active && (
+                                    <motion.span
+                                        layoutId="desktop-nav-active"
+                                        transition={{ type: 'spring', stiffness: 400, damping: 34 }}
+                                        className={`absolute inset-0 rounded-xl -z-10 ${isLight
+                                                ? 'bg-slate-900/[0.08] border border-slate-900/[0.10]'
+                                                : 'bg-white/[0.12] border border-white/[0.14]'
+                                            }`}
+                                    />
+                                )}
+                                {item.label}
+                            </RouteLink>
+                        )
+                    })}
 
-                {/* Mobile Theme Toggle */}
-                <button
-                    type='button'
-                    onClick={toggleTheme}
-                    aria-label={isLight ? 'Switch to dark mode' : 'Switch to light mode'}
-                    className='border-white border-2 w-10 h-10 flex items-center justify-center rounded-full text-white hover:bg-white hover:text-black transition-colors cursor-pointer'
-                >
-                    {isLight ? <FiMoon size={20} /> : <FiSun size={20} />}
-                </button>
+                    <div className="w-px h-5 mx-2 bg-[var(--divider-color)]" aria-hidden="true" />
 
-                <button
-                    type='button'
-                    onClick={() => setIsOpen(!isOpen)}
-                    aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
-                    aria-expanded={isOpen}
-                    className='text-white cursor-pointer'
-                >
-                    {isOpen ? <FiX size={28} /> : <FiMenu size={28} />}
-                </button>
-            </div>
+                    {/* Desktop Theme Toggle */}
+                    <button
+                        type='button'
+                        onClick={toggleTheme}
+                        aria-label={isLight ? 'Switch to dark mode' : 'Switch to light mode'}
+                        className='btn-icon-glass w-9 h-9 rounded-xl'
+                    >
+                        {isLight ? <FiMoon size={17} /> : <FiSun size={17} />}
+                    </button>
+                </div>
+
+                {/* Mobile Menu Button & Theme Toggle */}
+                <div className='md:hidden flex items-center gap-2'>
+                    <button
+                        type='button'
+                        onClick={toggleTheme}
+                        aria-label={isLight ? 'Switch to dark mode' : 'Switch to light mode'}
+                        className='btn-icon-glass w-9 h-9 rounded-xl'
+                    >
+                        {isLight ? <FiMoon size={17} /> : <FiSun size={17} />}
+                    </button>
+
+                    <button
+                        type='button'
+                        onClick={() => setIsOpen(!isOpen)}
+                        aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                        aria-expanded={isOpen}
+                        className='btn-icon-glass w-9 h-9 rounded-xl'
+                    >
+                        {isOpen ? <FiX size={20} /> : <FiMenu size={20} />}
+                    </button>
+                </div>
+            </nav>
 
             {/* Mobile Dropdown Menu */}
             <AnimatePresence>
                 {isOpen && (
                     <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3 }}
-                        className='fixed top-16 left-0 w-full border-b border-white md:hidden overflow-hidden z-40'
-                        style={{
-                            backgroundColor: 'rgba(0, 0, 0, 0.85)',
-                            backdropFilter: 'blur(20px)',
-                            WebkitBackdropFilter: 'blur(20px)'
-                        }}
+                        initial={{ opacity: 0, y: -8, scale: 0.98 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: -8, scale: 0.98 }}
+                        transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                        className='glass-modal pointer-events-auto mx-auto max-w-6xl mt-2 rounded-2xl md:hidden overflow-hidden'
                     >
-                        <div className='flex flex-col gap-2 p-5 font-medium text-white text-[16px]'>
+                        <div className='flex flex-col gap-1 p-3 font-medium text-[15px]'>
                             {NAV_ITEMS.map((item) => {
                                 const active = isItemActive(item)
                                 return (
@@ -172,11 +167,12 @@ function NavBar({ isOpen, setIsOpen }) {
                                         to={item.to}
                                         onClick={() => handleNavClick(item, true)}
                                         aria-current={active ? 'page' : undefined}
-                                        className={`px-3 py-2 rounded-xl cursor-pointer transition-all ${
-                                            active
-                                                ? 'bg-white/20 border border-white/50 text-white font-semibold shadow-[0_0_12px_rgba(255,255,255,0.25)]'
-                                                : 'text-white/80 hover:text-white hover:bg-white/10'
-                                        }`}
+                                        className={`px-3.5 py-2.5 rounded-xl cursor-pointer transition-colors duration-150 ${active
+                                                ? isLight
+                                                    ? 'bg-slate-900/[0.08] border border-slate-900/[0.10] text-theme-primary font-semibold'
+                                                    : 'bg-white/[0.12] border border-white/[0.15] text-theme-primary font-semibold'
+                                                : 'text-theme-secondary hover:text-theme-primary hover:bg-[var(--glass-bg-nested)]'
+                                            }`}
                                     >
                                         {item.label}
                                     </RouteLink>
@@ -186,7 +182,7 @@ function NavBar({ isOpen, setIsOpen }) {
                     </motion.div>
                 )}
             </AnimatePresence>
-        </motion.nav>
+        </motion.header>
     )
 }
 

@@ -87,39 +87,21 @@ function HangingIdBadge() {
 
             <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-6 lg:gap-8">
                 {/* Minimalist interactive badge info column */}
-                <div
-                    className={`lg:col-span-5 pt-8 lg:pt-0 text-center lg:text-left ${
-                        isLight ? 'text-black' : 'text-white'
-                    }`}
-                >
-                    <p
-                        className={`text-[11px] font-semibold uppercase tracking-[0.2em] ${
-                            isLight ? 'text-black/60' : 'text-white/60'
-                        }`}
-                    >
+                <div className="lg:col-span-5 pt-8 lg:pt-0 text-center lg:text-left text-theme-primary">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-theme-muted">
                         Interactive 3D Pass
                     </p>
                     <h2 className="text-2xl sm:text-3xl font-bold mt-2 tracking-tight">
                         ACES Media ID
                     </h2>
-                    <p
-                        className={`text-sm leading-relaxed mt-3 max-w-md mx-auto lg:mx-0 ${
-                            isLight ? 'text-black/80' : 'text-white/80'
-                        }`}
-                    >
+                    <p className="text-sm leading-relaxed mt-3 max-w-md mx-auto lg:mx-0 text-theme-secondary">
                         {reducedMotion
                             ? 'Official Association of Computing and Engineering Students media pass for A.Y. 2026–2027. Hover over the badge to inspect the 3D card.'
                             : 'Grab, drag, and release the suspended lanyard card to swing and inspect my official ACES Media pass in real-time 3D physics.'}
                     </p>
 
                     <div className="mt-5 flex flex-wrap items-center justify-center lg:justify-start gap-3">
-                        <span
-                            className={`text-xs font-medium px-3.5 py-1.5 rounded-full border ${
-                                isLight
-                                    ? 'border-black/20 bg-black/5 text-black/80'
-                                    : 'border-white/20 bg-white/10 text-white/85'
-                            }`}
-                        >
+                        <span className="glass-subtle text-xs font-medium px-3.5 py-1.5 rounded-full text-theme-secondary">
                             {isDragging ? 'Dragging — Release to swing' : 'Drag & Swing'}
                         </span>
 
@@ -127,11 +109,7 @@ function HangingIdBadge() {
                             <button
                                 type="button"
                                 onClick={() => setResetKey((k) => k + 1)}
-                                className={`inline-flex items-center gap-1.5 text-xs font-medium px-3.5 py-1.5 rounded-full border transition-opacity hover:opacity-80 cursor-pointer ${
-                                    isLight
-                                        ? 'border-black/25 text-black/80 hover:bg-black/5'
-                                        : 'border-white/25 text-white/85 hover:bg-white/10'
-                                }`}
+                                className="btn-glass text-xs px-3.5 py-1.5 rounded-full"
                                 aria-label="Drop and reset hanging ID badge"
                             >
                                 <FiRotateCcw size={13} />

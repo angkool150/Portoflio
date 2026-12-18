@@ -1,12 +1,9 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useEffect, useState } from 'react';
 import sublimations from '../../../data/SubliLayouts.json';
 import SublimationCards from './SublimationCards.jsx';
-import { useTheme } from '../context/ThemeContext.jsx';
 import { FiX, FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 
 function Sublimation() {
-    const { isLight } = useTheme();
     const [selected, setSelected] = useState(null);
     const [activeIndex, setActiveIndex] = useState(0);
     const [zoomed, setZoomed] = useState(false);
@@ -20,31 +17,34 @@ function Sublimation() {
     const prev = () => setActiveIndex((i) => (i - 1 + selected.images.length) % selected.images.length);
     const next = () => setActiveIndex((i) => (i + 1) % selected.images.length);
 
+    useEffect(() => {
+        if (!selected) return undefined;
+        const onKeyDown = (e) => {
+            if (e.key === 'Escape') {
+                if (zoomed) setZoomed(false);
+                else setSelected(null);
+            } else if (e.key === 'ArrowLeft') {
+                setActiveIndex((i) => (i - 1 + selected.images.length) % selected.images.length);
+            } else if (e.key === 'ArrowRight') {
+                setActiveIndex((i) => (i + 1) % selected.images.length);
+            }
+        };
+        window.addEventListener('keydown', onKeyDown);
+        return () => window.removeEventListener('keydown', onKeyDown);
+    }, [selected, zoomed]);
+
     return (
-        <div id='sublimation' className='max-w-7xl mx-auto w-full px-4'>
-            <div className='flex items-center justify-center flex-col mb-8 mt-16'>
-                <motion.h1
-                    className={`text-3xl md:text-5xl lg:text-[50px] font-bold ${isLight ? 'text-black' : 'text-white'}`}
-                    initial={{ opacity: 0, y: -30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    whileHover={{ scale: 1.05, textShadow: isLight ? 'none' : '0 0 20px rgba(255,255,255,0.8), 0 0 40px rgba(255,255,255,0.6)' }}
-                    transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-                >
+        <div id='sublimation' className='max-w-6xl mx-auto w-full px-4 mt-16'>
+            <div className='text-center mb-10'>
+                <h2 className='text-2xl md:text-4xl font-bold text-theme-primary tracking-tight'>
                     Sublimations
-                </motion.h1>
-                <motion.h3
-                    className={`text-center text-sm md:text-lg lg:text-[15px] pt-5 max-w-4xl ${isLight ? 'text-black' : 'text-white'}`}
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6, delay: 0.2 }}
-                >
+                </h2>
+                <p className='text-theme-secondary text-sm md:text-base mt-2.5 max-w-xl mx-auto'>
                     Creative sublimation designs crafted with clean layouts, bold visuals, and attention to detail.
-                </motion.h3>
+                </p>
             </div>
 
-            <div className='flex flex-wrap justify-center gap-6 px-4'>
+            <div className='flex flex-wrap justify-center gap-5 sm:gap-6'>
                 {sublimations.Sublimations.map((item) => (
                     <SublimationCards
                         key={item.id}
@@ -57,65 +57,109 @@ function Sublimation() {
 
             {/* Product View Modal */}
             {selected && !zoomed && (
-                <div className='fixed inset-0 z-50 bg-black/85 flex flex-col items-center justify-center p-6' onClick={() => setSelected(null)}>
-                    <button className='absolute top-5 right-5 text-white' onClick={() => setSelected(null)}>
-                        <FiX size={28} />
+                <div
+                    className='fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex flex-col items-center justify-center p-4 sm:p-6'
+                    onClick={() => setSelected(null)}
+                    role='dialog'
+                    aria-modal='true'
+                    aria-label={selected.title}
+                >
+                    <button
+                        type='button'
+                        aria-label='Close preview'
+                        className='glass-overlay absolute top-5 right-5 w-11 h-11 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors cursor-pointer'
+                        onClick={() => setSelected(null)}
+                    >
+                        <FiX size={22} />
                     </button>
 
-                    <h2 className='text-white text-xl font-semibold mb-6'>{selected.title}</h2>
+                    <h3 className='text-white text-lg sm:text-xl font-semibold mb-5 text-center'>{selected.title}</h3>
 
-                    <div className='flex flex-col items-center gap-6' onClick={(e) => e.stopPropagation()}>
+                    <div className='flex flex-col items-center gap-5 max-w-3xl w-full' onClick={(e) => e.stopPropagation()}>
                         {/* Main Image */}
-                        <div className='relative'>
+                        <div className='relative flex items-center justify-center w-full'>
+                            <button
+                                type='button'
+                                aria-label='Previous image'
+                                onClick={prev}
+                                className='glass-overlay absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors cursor-pointer z-10'
+                            >
+                                <FiChevronLeft size={22} />
+                            </button>
+
                             <img
                                 src={selected.images[activeIndex]}
                                 alt={`${selected.title} ${activeIndex + 1}`}
-                                className='w-80 h-80 md:w-[650px] md:h-[650px] object-cover rounded-2xl border-2 border-white cursor-zoom-in'
+                                className='w-72 h-72 sm:w-[480px] sm:h-[480px] md:w-[560px] md:h-[560px] object-cover rounded-2xl border border-white/15 shadow-2xl cursor-zoom-in'
                                 onClick={() => setZoomed(true)}
                             />
-                            <button onClick={prev} className='absolute left-[-50px] top-1/2 -translate-y-1/2 text-white hover:text-gray-300'>
-                                <FiChevronLeft size={32} />
-                            </button>
-                            <button onClick={next} className='absolute right-[-50px] top-1/2 -translate-y-1/2 text-white hover:text-gray-300'>
-                                <FiChevronRight size={32} />
+
+                            <button
+                                type='button'
+                                aria-label='Next image'
+                                onClick={next}
+                                className='glass-overlay absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors cursor-pointer z-10'
+                            >
+                                <FiChevronRight size={22} />
                             </button>
                         </div>
 
                         {/* Thumbnails */}
-                        <div className='flex gap-3'>
+                        <div className='flex flex-wrap justify-center gap-2.5'>
                             {selected.images.map((img, i) => (
-                                <img
+                                <button
                                     key={i}
-                                    src={img}
-                                    alt={`thumb-${i}`}
+                                    type='button'
                                     onClick={() => setActiveIndex(i)}
-                                    className={`w-16 h-16 object-cover rounded-lg cursor-pointer border-2 transition-all ${i === activeIndex ? 'border-white scale-110' : 'border-white/30 opacity-60 hover:opacity-100'}`}
-                                />
+                                    aria-label={`View image ${i + 1}`}
+                                    className={`w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden border transition-all cursor-pointer ${
+                                        i === activeIndex
+                                            ? 'border-white ring-2 ring-white/50 opacity-100'
+                                            : 'border-white/20 opacity-55 hover:opacity-90'
+                                    }`}
+                                >
+                                    <img src={img} alt={`Thumbnail ${i + 1}`} className='w-full h-full object-cover' />
+                                </button>
                             ))}
                         </div>
 
-                        <p className='text-white/50 text-xs'>Click image to zoom</p>
+                        <p className='text-white/60 text-xs'>Click image to zoom</p>
                     </div>
                 </div>
             )}
 
             {/* Zoomed / Fullscreen View */}
             {zoomed && selected && (
-                <div className='fixed inset-0 z-60 bg-black flex items-center justify-center' onClick={() => setZoomed(false)}>
-                    <button className='absolute top-5 right-5 text-white z-10' onClick={() => setZoomed(false)}>
-                        <FiX size={28} />
+                <div className='fixed inset-0 z-60 bg-black/95 backdrop-blur-md flex items-center justify-center p-4' onClick={() => setZoomed(false)}>
+                    <button
+                        type='button'
+                        aria-label='Exit zoom'
+                        className='glass-overlay absolute top-5 right-5 w-11 h-11 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors cursor-pointer z-10'
+                        onClick={() => setZoomed(false)}
+                    >
+                        <FiX size={22} />
                     </button>
-                    <button onClick={(e) => { e.stopPropagation(); prev(); }} className='absolute left-5 text-white'>
-                        <FiChevronLeft size={40} />
+                    <button
+                        type='button'
+                        aria-label='Previous image'
+                        onClick={(e) => { e.stopPropagation(); prev(); }}
+                        className='glass-overlay absolute left-5 w-11 h-11 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors cursor-pointer z-10'
+                    >
+                        <FiChevronLeft size={24} />
                     </button>
                     <img
                         src={selected.images[activeIndex]}
                         alt={`${selected.title} zoomed`}
-                        className='max-w-full max-h-full object-contain'
+                        className='max-w-full max-h-full object-contain rounded-xl'
                         onClick={(e) => e.stopPropagation()}
                     />
-                    <button onClick={(e) => { e.stopPropagation(); next(); }} className='absolute right-5 text-white'>
-                        <FiChevronRight size={40} />
+                    <button
+                        type='button'
+                        aria-label='Next image'
+                        onClick={(e) => { e.stopPropagation(); next(); }}
+                        className='glass-overlay absolute right-5 w-11 h-11 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors cursor-pointer z-10'
+                    >
+                        <FiChevronRight size={24} />
                     </button>
                 </div>
             )}
