@@ -4,6 +4,27 @@
   --font-sans: "Montserrat", sans-serif;
 }
 
+@layer base {
+  html,
+  body {
+    background-color: #060606;
+    overflow-x: clip;
+    transition: background-color 1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html.light,
+  html.light body {
+    background-color: #dce4f1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html,
+    body {
+      transition: none;
+    }
+  }
+}
+
 @layer utilities {
   .skeleton-shimmer {
     overflow: hidden;

@@ -5,9 +5,10 @@ import { MdLocationOn } from "react-icons/md";
 import { BsBriefcase } from "react-icons/bs";
 import { FaGraduationCap } from "react-icons/fa";
 import YourPhoto from '../../Images/Angkool-Pic.png';
-import { FaFacebook, FaInstagram, FaTiktok } from "react-icons/fa6";
+import { FaFacebook, FaGithub, FaInstagram, FaTiktok } from "react-icons/fa6";
 import { useTheme } from '../context/ThemeContext.jsx'
 import { SkeletonAvatar, SkeletonCard, SkeletonText } from '../Skeleton/Skeleton.jsx'
+import HangingIdBadge from './HangingIdBadge.jsx'
 
 function About({ loading = false, onContactClick }) {
     const { isLight } = useTheme()
@@ -72,14 +73,16 @@ function About({ loading = false, onContactClick }) {
             className='text-white w-full flex flex-col items-center justify-center min-h-screen py-20 px-6 sm:px-12  relative overflow-hidden'
         >
 
-            {/* Mobile & MD Photo - visible only below lg */}
-            <motion.div
-                initial={{ scale: 0.8, opacity: 0 }}
-                whileInView={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 0.5 }}
-                viewport={{ once: true }}
-                className='block lg:hidden mb-8'
-            >
+            {/* Preserved original About layout wrapped cleanly so centered photo/circle stay exact */}
+            <div className='w-full flex flex-col items-center justify-center min-h-screen relative'>
+                {/* Mobile & MD Photo - visible only below lg */}
+                <motion.div
+                    initial={{ scale: 0.8, opacity: 0 }}
+                    whileInView={{ scale: 1, opacity: 1 }}
+                    transition={{ duration: 0.5 }}
+                    viewport={{ once: true }}
+                    className='block lg:hidden mb-8'
+                >
                 <motion.img
                     src={YourPhoto}
                     alt="Angkool"
@@ -116,20 +119,22 @@ function About({ loading = false, onContactClick }) {
                         <h1 className={`text-5xl sm:text-6xl md:text-7xl lg:text-[90px] font-bold leading-[0.9] ml-10 sm:ml-20 lg:ml-30 ${isLight ? 'text-black' : 'text-white'}`}>TAGUPA</h1>
                     </motion.div>
 
-                    <div className={`mt-6 lg:mt-10  ${isLight ? 'text-black' : 'text-white'}`}>
-                        <div className='flex flex-col sm:flex-row sm:justify-between gap-3'>
-                            <a href="https://www.facebook.com/jannedenzelle.tagupa" target="_blank" rel="noopener noreferrer" className='flex items-center gap-3 hover:opacity-80 transition-opacity cursor-pointer'>
-                                <FaFacebook size={20} />
-                                <p className='text-sm'>Angkool Denzelle Tagupa</p>
-                            </a>
-                            <a href="https://www.instagram.com/ice_kooled/" target="_blank" rel="noopener noreferrer" className='flex items-center gap-3 sm:mr-10 hover:opacity-80 transition-opacity cursor-pointer'>
-                                <FaInstagram size={20} />
-                                <p className='text-sm'>@Ice_Kooled</p>
-                            </a>
-                        </div>
-                        <a href="https://www.tiktok.com/@angkool_150" target="_blank" rel="noopener noreferrer" className='flex items-center gap-3 pt-3 hover:opacity-80 transition-opacity cursor-pointer'>
-                            <FaTiktok size={20} />
+                    <div className={`mt-6 lg:mt-10 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-x-8 ${isLight ? 'text-black' : 'text-white'}`}>
+                        <a href="https://www.facebook.com/jannedenzelle.tagupa" target="_blank" rel="noopener noreferrer" className='flex items-center gap-3 hover:opacity-80 transition-opacity cursor-pointer'>
+                            <FaFacebook size={20} className='shrink-0' />
+                            <p className='text-sm'>Angkool Denzelle Tagupa</p>
+                        </a>
+                        <a href="https://www.instagram.com/ice_kooled/" target="_blank" rel="noopener noreferrer" className='flex items-center gap-3 hover:opacity-80 transition-opacity cursor-pointer'>
+                            <FaInstagram size={20} className='shrink-0' />
+                            <p className='text-sm'>@Ice_Kooled</p>
+                        </a>
+                        <a href="https://www.tiktok.com/@angkool_150" target="_blank" rel="noopener noreferrer" className='flex items-center gap-3 hover:opacity-80 transition-opacity cursor-pointer'>
+                            <FaTiktok size={20} className='shrink-0' />
                             <p className='text-sm'>Angkool Works and Effects</p>
+                        </a>
+                        <a href="https://github.com/angkool150" target="_blank" rel="noopener noreferrer" className='flex items-center gap-3 hover:opacity-80 transition-opacity cursor-pointer'>
+                            <FaGithub size={20} className='shrink-0' />
+                            <p className='text-sm'>angkool150</p>
                         </a>
                     </div>
                 </motion.div>
@@ -209,6 +214,10 @@ function About({ loading = false, onContactClick }) {
                     <Card icon={<FaGraduationCap size={24} className='text-white' />} label="NC II" value="Computer System Servicing" />
                 </div>
             </motion.div>
+            </div>
+
+            {/* Interactive Hanging 3D ACES ID Badge */}
+            <HangingIdBadge />
 
         </motion.div>
     )

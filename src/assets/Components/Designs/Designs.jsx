@@ -8,7 +8,7 @@ function Designs({ loading = false }) {
     const { isLight } = useTheme();
 
     return (
-        <div id='designs' className='w-full pt-50'>
+        <div id='designs' className='w-full min-h-screen pt-28 pb-16'>
             <div className='flex justify-center'>
                 <motion.h1
                     className={`text-4xl md:text-8xl font-bold text-center mt-6 mb-4 ${isLight ? 'text-black' : 'text-white'}`}
