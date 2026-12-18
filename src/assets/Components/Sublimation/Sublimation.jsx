@@ -112,11 +112,10 @@ function Sublimation() {
                                     type='button'
                                     onClick={() => setActiveIndex(i)}
                                     aria-label={`View image ${i + 1}`}
-                                    className={`w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden border transition-all cursor-pointer ${
-                                        i === activeIndex
+                                    className={`w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden border transition-all cursor-pointer ${i === activeIndex
                                             ? 'border-white ring-2 ring-white/50 opacity-100'
                                             : 'border-white/20 opacity-55 hover:opacity-90'
-                                    }`}
+                                        }`}
                                 >
                                     <img src={img} alt={`Thumbnail ${i + 1}`} className='w-full h-full object-cover' />
                                 </button>

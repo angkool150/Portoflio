@@ -9,6 +9,7 @@ import { FaFacebook, FaGithub, FaInstagram, FaTiktok } from "react-icons/fa6";
 import { useTheme } from '../context/ThemeContext.jsx'
 import { SkeletonAvatar, SkeletonCard, SkeletonText } from '../Skeleton/Skeleton.jsx'
 import HangingIdBadge from './HangingIdBadge.jsx'
+import PersonalGallery from './PersonalGallery.jsx'
 
 function About({ loading = false, onContactClick }) {
     const { isLight } = useTheme()
@@ -198,6 +199,9 @@ function About({ loading = false, onContactClick }) {
 
             {/* Interactive Hanging 3D ACES ID Badge */}
             <HangingIdBadge />
+
+            {/* Personal Gallery & Moments */}
+            <PersonalGallery />
         </motion.div>
     )
 }
